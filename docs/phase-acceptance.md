@@ -9,11 +9,12 @@ alone does not prove CI has run successfully.
   safe logging/request IDs, SQLAlchemy, Alembic, pgvector, and Compose are implemented.
 - Local Git repository initialized on `main`.
 - Compose startup, API health, frontend health proxy, and pgvector enablement verified.
+- Frontend HTTP readiness is checked before Compose startup is reported as healthy.
 - PostgreSQL migration upgrade/downgrade and ORM consistency verified by integration tests.
 - Frontend TypeScript check and production build verified.
 - Private GitHub repository initialized at <https://github.com/kananarora1/RepoProof>.
-- [Remote CI passed](https://github.com/kananarora1/RepoProof/actions/runs/45169564816):
-  backend lint/format/tests, frontend build, and fresh Compose startup/health checks.
+- [Remote CI](https://github.com/kananarora1/RepoProof/actions/workflows/ci.yml)
+  checks backend lint/format/tests, frontend build, and fresh Compose startup/health checks.
 
 ## Phase 1 — complete
 

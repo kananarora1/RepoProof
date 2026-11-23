@@ -153,7 +153,9 @@ class GitHubClient:
                             "invalid_github_response", "Unexpected response encoding."
                         )
                     body = bytearray()
-                    for chunk in response.iter_bytes(chunk_size=64 * 1024):
+                    # Do not aggregate reads: a slow stream must reach the deadline
+                    # check even when it has not filled a 64 KiB buffer.
+                    for chunk in response.iter_bytes():
                         self.transferred_bytes += len(chunk)
                         if self.transferred_bytes > self.settings.max_total_bytes:
                             raise IngestionError(

@@ -117,7 +117,7 @@ Settings use environment variables with validated upper and lower bounds:
 
 - `MAX_FILE_BYTES`: 512,000 bytes per eligible file.
 - `MAX_TOTAL_BYTES`: 10,000,000 received response-body bytes, including metadata,
-  failed attempts, and retries; checked per streaming chunk, up to 64 KiB.
+  failed attempts, and retries; checked at every transport read.
 - `MAX_FILES`: 500 blob download attempts; skips do not consume this count.
 - `MAX_TREE_ENTRIES`: 10,000 retained tree entries, sorted by path before selecting.
 - `MAX_API_REQUESTS`: 550 HTTP attempts, including retries.

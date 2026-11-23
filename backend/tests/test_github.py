@@ -223,3 +223,28 @@ def test_request_budget_includes_retries():
         github.resolve_repository(parse_repository_url("https://github.com/o/r"))
     assert error.value.code == "request_budget"
     assert github.request_count == 3
+
+
+def test_deadline_is_checked_without_buffering_slow_transport_reads():
+    now = [0.0]
+    reads = []
+
+    class SlowStream(httpx.SyncByteStream):
+        def __iter__(self):
+            for index in range(3):
+                if index == 2:
+                    pytest.fail("Reading must stop when the previous chunk reaches the deadline")
+                now[0] = float(index)
+                reads.append(index)
+                yield b"x"
+
+    http = httpx.Client(
+        transport=httpx.MockTransport(lambda _: httpx.Response(200, stream=SlowStream()))
+    )
+    github = GitHubClient(
+        Settings(_env_file=None, max_ingestion_seconds=1), http, clock=lambda: now[0]
+    )
+    with pytest.raises(IngestionError) as error:
+        github.get_blob(parse_repository_url("https://github.com/o/r"), "a" * 40, 10)
+    assert error.value.code == "time_budget"
+    assert reads == [0, 1]

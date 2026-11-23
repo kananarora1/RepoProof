@@ -22,7 +22,14 @@ def api(repository_client):
     def foreign_keys(connection, _):
         connection.execute("PRAGMA foreign_keys=ON")
 
-    Base.metadata.create_all(engine)
+    Base.metadata.create_all(
+        engine,
+        tables=[
+            Repository.__table__,
+            RepositorySnapshot.__table__,
+            RepositoryFile.__table__,
+        ],
+    )
     app = create_app(Settings(_env_file=None))
     app.state.session_factory = sessionmaker(engine, expire_on_commit=False)
     github, _ = repository_client({"src/unknown.custom": b"one\r\ntwo\r\n", ".env": b"secret"})
@@ -131,7 +138,7 @@ def test_invalid_requests_unknown_snapshots_and_bounded_bodies(api):
         response = client.post("/api/v1/repository-snapshots", json=payload)
         assert response.status_code == 422
         assert "localhost" not in response.text
-    oversized = client.post("/api/v1/repository-snapshots", content=b"x" * 2049)
+    oversized = client.post("/api/v1/repository-snapshots", content=b"x" * 8193)
     assert oversized.status_code == 413
     assert "X-Request-ID" in oversized.headers
 

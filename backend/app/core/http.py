@@ -4,7 +4,7 @@ from starlette.responses import JSONResponse
 class RequestSizeLimit:
     """Bound the JSON body before FastAPI parses it, including chunked uploads."""
 
-    def __init__(self, app, max_bytes: int = 2048):
+    def __init__(self, app, max_bytes: int = 8192):
         self.app = app
         self.max_bytes = max_bytes
 
@@ -23,7 +23,7 @@ class RequestSizeLimit:
                     content={
                         "error": {
                             "code": "request_too_large",
-                            "message": "Request body exceeds 2048 bytes.",
+                            "message": f"Request body exceeds {self.max_bytes} bytes.",
                         }
                     },
                 )

@@ -1,5 +1,7 @@
 # Phase 0–1 architecture and implementation guide
 
+For the subsequent chunking and search implementation, read [the Phase 2 guide](phase-2.md).
+
 ## Scope and flow
 
 This is a modular monolith. A thin synchronous FastAPI route validates a GitHub
@@ -128,8 +130,9 @@ Settings use environment variables with validated upper and lower bounds:
 - `GITHUB_RETRIES`: two retries for transport errors and HTTP 5xx, using bounded backoff.
 - `EXCLUDED_DIRECTORIES` and `EXCLUDED_GLOBS`: JSON arrays when set through environment variables.
 
-The incoming JSON body is capped at 2,048 bytes before parsing, including chunked
-requests. The only request field is `repository_url`; other fields are rejected.
+The incoming JSON body is capped before parsing, including chunked requests.
+Phase 2 raises the cap from 2,048 to 8,192 bytes to accommodate bounded search queries.
+The ingestion request's only field is `repository_url`; other fields are rejected.
 No submitted URL becomes a configurable HTTP host. Compressed GitHub responses are
 rejected, and the client requests identity encoding.
 

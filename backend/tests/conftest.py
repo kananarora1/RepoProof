@@ -1,10 +1,44 @@
 import hashlib
+import os
+from pathlib import Path
+from uuid import uuid4
 
 import httpx
 import pytest
+from alembic.config import Config
+from sqlalchemy import create_engine, text
+from sqlalchemy.engine import make_url
 
+from alembic import command
 from app.core.config import Settings
 from app.services.github.client import GitHubClient
+
+
+@pytest.fixture
+def postgres(monkeypatch):
+    database_url = os.getenv("TEST_DATABASE_URL")
+    if not database_url:
+        pytest.skip("Set TEST_DATABASE_URL to run PostgreSQL/pgvector integration tests")
+    url = make_url(database_url)
+    if url.get_backend_name() != "postgresql":
+        pytest.fail("TEST_DATABASE_URL must be PostgreSQL")
+    schema = f"repoproof_test_{uuid4().hex}"
+    admin = create_engine(url, hide_parameters=True)
+    with admin.begin() as connection:
+        connection.execute(text(f'CREATE SCHEMA "{schema}"'))
+    scoped_url = url.update_query_dict({"options": f"-csearch_path={schema},public"})
+    monkeypatch.setenv("DATABASE_URL", scoped_url.render_as_string(hide_password=False))
+    engine = create_engine(scoped_url, hide_parameters=True)
+    config = Config(str(Path(__file__).parents[1] / "alembic.ini"))
+    config.attributes["version_table_schema"] = schema
+    try:
+        command.upgrade(config, "head")
+        yield engine, config, scoped_url
+    finally:
+        engine.dispose()
+        with admin.begin() as connection:
+            connection.execute(text(f'DROP SCHEMA "{schema}" CASCADE'))
+        admin.dispose()
 
 
 @pytest.fixture

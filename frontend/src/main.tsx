@@ -22,16 +22,16 @@ function App() {
 
   return (
     <main>
-      <p className="label">Project foundation · Phases 0–1</p>
+      <p className="label">Repository ingestion and search · Phases 0–2</p>
       <h1>RepoProof</h1>
       <p>Repository evidence starts with source you can trace.</p>
       <p role="status">{health}</p>
       <p>
         The ingestion backend reads public GitHub repositories at a pinned commit
-        and reports which files it processed. Use the API documentation at
+        and searches stored source with exact line references. Use the API documentation at
         {" "}<a href="http://localhost:8000/docs">localhost:8000/docs</a> to try it locally.
       </p>
-      <p>Job descriptions, search, and evidence reports come in later phases.</p>
+      <p>Job-description extraction and evidence reports come in later phases.</p>
     </main>
   );
 }

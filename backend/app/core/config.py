@@ -1,9 +1,11 @@
-from pydantic import Field, SecretStr
+from pathlib import Path
+
+from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore", hide_input_in_errors=True)
 
     database_url: SecretStr = SecretStr(
         "postgresql+psycopg://repoproof:repoproof@localhost:5432/repoproof"
@@ -33,3 +35,18 @@ class Settings(BaseSettings):
         ".terraform",
     )
     excluded_globs: tuple[str, ...] = ("*.min.js", "*.min.css", "*.map", "*.pyc")
+    embedding_model_dir: Path = Path(".models")
+    embedding_threads: int = Field(default=2, ge=1, le=8)
+    embedding_batch_size: int = Field(default=16, ge=1, le=64)
+    chunk_max_lines: int = Field(default=60, ge=1, le=200)
+    chunk_overlap_lines: int = Field(default=5, ge=0, le=100)
+    chunk_max_chars: int = Field(default=3000, ge=1, le=12_000)
+    chunk_max_tokens: int = Field(default=256, ge=2, le=256)
+    max_index_chunks: int = Field(default=5000, ge=1, le=20_000)
+    max_index_seconds: float = Field(default=120, gt=0, le=300)
+
+    @model_validator(mode="after")
+    def validate_chunk_overlap(self):
+        if self.chunk_overlap_lines >= self.chunk_max_lines:
+            raise ValueError("CHUNK_OVERLAP_LINES must be smaller than CHUNK_MAX_LINES")
+        return self

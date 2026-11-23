@@ -1,10 +1,12 @@
 from datetime import datetime
 from uuid import UUID, uuid4
 
+from pgvector.sqlalchemy import Vector
 from sqlalchemy import (
     JSON,
     BigInteger,
     CheckConstraint,
+    Computed,
     DateTime,
     ForeignKey,
     Index,
@@ -15,7 +17,7 @@ from sqlalchemy import (
     Uuid,
     func,
 )
-from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.dialects.postgresql import JSONB, TSVECTOR
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -87,3 +89,76 @@ class RepositoryFile(Base):
     content_hash: Mapped[str | None] = mapped_column(String(64))
     line_count: Mapped[int | None] = mapped_column(Integer)
     content_text: Mapped[str | None] = mapped_column(Text)
+
+
+class RepositoryIndex(Base):
+    __tablename__ = "repository_indexes"
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('completed', 'completed_with_limitations', 'failed')",
+            name="ck_index_status",
+        ),
+        CheckConstraint("embedding_dimensions = 384", name="ck_index_dimensions"),
+        Index("ix_index_source_config", "source_fingerprint", "config_hash"),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
+    source_snapshot_id: Mapped[UUID] = mapped_column(
+        ForeignKey("repository_snapshots.id", ondelete="CASCADE")
+    )
+    source_fingerprint: Mapped[str] = mapped_column(String(64))
+    config_hash: Mapped[str] = mapped_column(String(64))
+    # Only fully processed attempts receive a reusable key. Failed attempts can retry.
+    reuse_key: Mapped[str | None] = mapped_column(String(64), unique=True)
+    status: Mapped[str] = mapped_column(String(32))
+    embedding_model: Mapped[str] = mapped_column(String(200))
+    embedding_revision: Mapped[str] = mapped_column(String(40))
+    embedding_dimensions: Mapped[int] = mapped_column(Integer)
+    indexing_config: Mapped[dict] = mapped_column(JSONB)
+    coverage_metadata: Mapped[dict] = mapped_column(JSONB)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class IndexFile(Base):
+    __tablename__ = "index_files"
+    __table_args__ = (
+        UniqueConstraint("index_id", "file_id", name="uq_index_file"),
+        CheckConstraint(
+            "(status = 'indexed' AND chunk_count > 0 AND reason IS NULL) OR "
+            "(status = 'empty' AND chunk_count = 0 AND reason IS NULL) OR "
+            "(status IN ('failed', 'unprocessed') AND chunk_count = 0 AND reason IS NOT NULL)",
+            name="ck_index_file_outcome",
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
+    index_id: Mapped[UUID] = mapped_column(ForeignKey("repository_indexes.id", ondelete="CASCADE"))
+    file_id: Mapped[UUID] = mapped_column(ForeignKey("repository_files.id", ondelete="CASCADE"))
+    status: Mapped[str] = mapped_column(String(16))
+    reason: Mapped[str | None] = mapped_column(String(64))
+    chunk_count: Mapped[int] = mapped_column(Integer)
+
+
+class CodeChunk(Base):
+    __tablename__ = "code_chunks"
+    __table_args__ = (
+        UniqueConstraint("index_file_id", "ordinal", name="uq_chunk_ordinal"),
+        CheckConstraint("start_line >= 1 AND end_line >= start_line", name="ck_chunk_lines"),
+        CheckConstraint("token_count > 0 AND token_count <= 256", name="ck_chunk_tokens"),
+        CheckConstraint("length(content) > 0", name="ck_chunk_content"),
+        Index("ix_chunk_lexical", "lexical_vector", postgresql_using="gin"),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
+    index_file_id: Mapped[UUID] = mapped_column(ForeignKey("index_files.id", ondelete="CASCADE"))
+    ordinal: Mapped[int] = mapped_column(Integer)
+    start_line: Mapped[int] = mapped_column(Integer)
+    end_line: Mapped[int] = mapped_column(Integer)
+    content: Mapped[str] = mapped_column(Text)
+    content_hash: Mapped[str] = mapped_column(String(64))
+    token_count: Mapped[int] = mapped_column(Integer)
+    embedding: Mapped[list[float]] = mapped_column(Vector(384))
+    lexical_text: Mapped[str] = mapped_column(Text)
+    lexical_vector: Mapped[str] = mapped_column(
+        TSVECTOR, Computed("to_tsvector('simple'::regconfig, lexical_text)", persisted=True)
+    )

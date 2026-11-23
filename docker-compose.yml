@@ -31,6 +31,8 @@ services:
       GITHUB_TOKEN: ${GITHUB_TOKEN:-}
     ports:
       - "127.0.0.1:8000:8000"
+    volumes:
+      - embedding_models:/models:ro
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -66,9 +68,18 @@ services:
       target: test
     environment:
       TEST_DATABASE_URL: postgresql+psycopg://repoproof:test-only@test-db:5432/repoproof_test
+    volumes:
+      - embedding_models:/models:ro
     depends_on:
       test-db:
         condition: service_healthy
+
+  model-setup:
+    profiles: ["models"]
+    build: ./backend
+    command: ["python", "-m", "app.services.embeddings.download"]
+    volumes:
+      - embedding_models:/models
 
   test-db:
     profiles: ["test"]
@@ -87,3 +98,4 @@ services:
 
 volumes:
   postgres_data:
+  embedding_models:

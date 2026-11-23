@@ -1,6 +1,5 @@
 """Real PostgreSQL tests: each test owns a temporary schema, never existing tables."""
 
-import os
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from uuid import uuid4
@@ -10,8 +9,7 @@ from alembic.autogenerate import compare_metadata
 from alembic.config import Config
 from alembic.migration import MigrationContext
 from fastapi.testclient import TestClient
-from sqlalchemy import create_engine, func, select, text
-from sqlalchemy.engine import make_url
+from sqlalchemy import func, select, text
 from sqlalchemy.orm import sessionmaker
 
 from alembic import command
@@ -25,34 +23,6 @@ from app.services.ingestion.service import ingest_repository
 pytestmark = pytest.mark.postgres
 
 
-@pytest.fixture
-def postgres(monkeypatch):
-    database_url = os.getenv("TEST_DATABASE_URL")
-    if not database_url:
-        pytest.skip("Set TEST_DATABASE_URL to run PostgreSQL/pgvector integration tests")
-    url = make_url(database_url)
-    if url.get_backend_name() != "postgresql":
-        pytest.fail("TEST_DATABASE_URL must be PostgreSQL")
-    schema = f"repoproof_test_{uuid4().hex}"
-    admin = create_engine(url, hide_parameters=True)
-    with admin.begin() as connection:
-        connection.execute(text(f'CREATE SCHEMA "{schema}"'))
-    scoped_url = url.update_query_dict({"options": f"-csearch_path={schema},public"})
-    monkeypatch.setenv("DATABASE_URL", scoped_url.render_as_string(hide_password=False))
-    engine = create_engine(scoped_url, hide_parameters=True)
-    config = Config(str(Path(__file__).parents[1] / "alembic.ini"))
-    # Do not discover an unrelated version table later in the search path.
-    config.attributes["version_table_schema"] = schema
-    try:
-        command.upgrade(config, "head")
-        yield engine, config, scoped_url
-    finally:
-        engine.dispose()
-        with admin.begin() as connection:
-            connection.execute(text(f'DROP SCHEMA "{schema}" CASCADE'))
-        admin.dispose()
-
-
 def test_migration_round_trip_and_model_consistency(postgres):
     engine, config, _ = postgres
     with engine.connect() as connection:
@@ -62,7 +32,8 @@ def test_migration_round_trip_and_model_consistency(postgres):
     command.upgrade(config, "head")
     with engine.connect() as connection:
         assert (
-            connection.scalar(text("SELECT version_num FROM alembic_version")) == "0001_ingestion"
+            connection.scalar(text("SELECT version_num FROM alembic_version"))
+            == "0002_search_index"
         )
 
 
@@ -138,13 +109,16 @@ def test_migration_version_lookup_cannot_escape_its_schema(postgres, monkeypatch
     config = Config(str(Path(__file__).parents[1] / "alembic.ini"))
     config.attributes["version_table_schema"] = own
     with engine.begin() as connection:
+        parent_schema = connection.scalar(text("SELECT current_schema()"))
         connection.execute(text(f'CREATE SCHEMA "{own}"'))
         connection.execute(text(f'CREATE SCHEMA "{fallback}"'))
         connection.execute(text(f'CREATE TABLE "{fallback}".alembic_version (version_num TEXT)'))
         connection.execute(
             text(f"INSERT INTO {fallback}.alembic_version VALUES ('0001_ingestion')")
         )
-    scoped = url.update_query_dict({"options": f"-csearch_path={own},{fallback},public"})
+    scoped = url.update_query_dict(
+        {"options": f"-csearch_path={own},{fallback},{parent_schema},public"}
+    )
     monkeypatch.setenv("DATABASE_URL", scoped.render_as_string(hide_password=False))
     try:
         command.upgrade(config, "head")

@@ -2,7 +2,8 @@
 
 RepoProof will connect job requirements to verifiable repository evidence. This
 increment implements **Phase 0 (foundation)**, **Phase 1 (GitHub ingestion)**, and
-**Phase 2 (chunking and hybrid search)**
+**Phase 2 (chunking and hybrid search)**, **Phase 3 (JD requirement extraction)**,
+and **Phase 4 (requirement candidate retrieval)**
 from [the development plan](Development_Plan.md).
 
 The backend reads a **public GitHub repository at an exact commit**, stores eligible
@@ -10,8 +11,12 @@ UTF-8 text without changing line endings, and returns a file manifest with cover
 and explicit omissions. Stored source can be chunked and searched using local
 embeddings plus PostgreSQL full-text search. Results contain verified source lines
 and commit-specific GitHub links. It never executes repository code and has no
-programming-language allowlist. Job-description extraction, evidence assessment,
-background analysis jobs, and a search/report UI belong to later phases.
+programming-language allowlist. A separate local Ollama service extracts structured
+JD requirements with exact source quotes and explicit repository verifiability.
+Supplied, reviewed requirements can now retrieve bounded repository candidates without
+calling the extractor. Evidence assessment, background analysis jobs, and the report
+UI belong to later phases. JD extraction remains provisional on broader inputs; its
+initial contract acceptance does not establish general extraction accuracy.
 
 ## Run locally
 
@@ -72,6 +77,53 @@ the nearest available candidates. Ingestion coverage and indexing omissions acco
 every search response. MiniLM is English-focused; readable source from any programming
 language remains eligible, while retrieval quality varies.
 
+For Phase 3, start your local Ollama server with `OLLAMA_NO_CLOUD=1` and make sure
+`OLLAMA_MODEL` (default `qwen2.5-coder:7b`) is already installed. The API never
+downloads an LLM or falls back to a cloud model. Docker Desktop reaches the host
+server through `host.docker.internal`; Ollama can remain bound to loopback.
+
+In Swagger, the JD endpoint defaults to **text/plain**. Paste the JD directly,
+including line breaks, quotes, backslashes, and Unicode; no JSON escaping is needed.
+Existing JSON clients also work, including raw multiline JD strings. Input decoding
+preserves the JD's text and source offsets rather than stripping special characters.
+
+```sh
+curl --fail http://localhost:8000/api/v1/requirement-extractions \
+  -H 'Content-Type: text/plain; charset=utf-8' --data-binary @job-description.txt
+```
+
+The JSON form remains available:
+
+```sh
+curl --fail http://localhost:8000/api/v1/requirement-extractions \
+  -H 'Content-Type: application/json' \
+  -d '{"job_description":"Must build REST APIs in Java.\nExcellent communication skills."}'
+```
+
+Retrieve the saved result with `GET /api/v1/requirement-extractions/{extraction_id}`.
+HTTP 201 means an attempt was saved; inspect `status`, `warnings`, `coverage`, and
+`error`. Local generation can take several minutes; the default provider budget is
+600 seconds, configurable downward with `OLLAMA_TIMEOUT_SECONDS`. Each requirement includes original wording,
+category, explicit/unspecified priority, repository verifiability, normalized concepts,
+and exact source offsets. `potentially_verifiable` does not mean evidence was found.
+This endpoint receives only a JD and does not automatically search a repository.
+Read [the Phase 3 guide](docs/phase-3.md) for setup, contracts, limits, and tests.
+
+For Phase 4, POST supplied requirements to
+`/api/v1/repository-indexes/{index_id}/requirement-candidates` with `requirements` and
+an optional `limit_per_requirement` (default 5). Each requirement supplies its UUID,
+text, category, priority, verifiability and optional grounded `technical_concepts`.
+See [the Phase 4 example and field guide](docs/phase-4.md) for the complete request.
+
+The response preserves each requirement and returns candidate snippets with exact
+commit-specific citations, or an explicit no-candidate/unsearched/failure outcome.
+Uncertain and non-verifiable requirements are not searched. Every candidate is
+`not_assessed`; dependency and documentation hints do not establish implementation.
+Cosine similarity and query-rank scores are retrieval signals, not confidence values.
+`MATCHING_MIN_SIMILARITY` defaults to 0.15; exact supplied concept matches in content
+also remain eligible. `MAX_MATCHING_SECONDS` defaults to a cooperative 90-second
+budget. No matching result is persisted in this phase.
+
 `docker compose down` stops the stack while retaining its database volume.
 Stored text has no automatic expiration in this local development increment.
 `docker compose down --volumes` **deletes all local RepoProof database data and downloaded models**.
@@ -96,8 +148,8 @@ Docker test service from the repository root:
 docker compose --profile test run --build --rm test
 ```
 
-The regular suite uses deterministic vectors for database tests and explicitly
-skips two real-model tests. After model setup, include real semantic tests with:
+The regular suite uses deterministic providers and explicitly skips model-dependent
+tests. After model setup, include real semantic retrieval tests with:
 
 ```sh
 docker compose --profile test run --build --rm -e RUN_REAL_EMBEDDINGS=1 test
@@ -139,6 +191,8 @@ Network access to GitHub is not needed for automated ingestion tests.
 - `backend/app/services/ingestion`: eligibility, exact source lines, coverage, and orchestration.
 - `backend/app/services/indexing`: line-aware chunking, indexing, lexical terms, and rank fusion.
 - `backend/app/services/embeddings`: pinned model setup and bounded local CPU inference.
+- `backend/app/services/requirements`: local JD extraction, schema/source validation, and coverage.
+- `backend/app/services/matching`: bounded requirement queries, candidate fusion and explicit outcomes.
 - `backend/app/db`: SQLAlchemy models, transactions, and manifest persistence.
 - `backend/app/schemas`: Pydantic input/output contracts.
 - `backend/app/api`: thin synchronous HTTP endpoints.
@@ -150,4 +204,5 @@ Read [the architecture and Python guide](docs/architecture.md) for the module
 contracts, database design, failure behavior, and Spring Boot comparisons.
 Read [the Phase 2 guide](docs/phase-2.md) for indexing/search contracts, configuration,
 reuse rules, and Python concepts introduced in this phase.
+Read [the Phase 4 guide](docs/phase-4.md) for candidate retrieval and its acceptance evidence.
 Read [phase acceptance](docs/phase-acceptance.md) for verified and pending criteria.

@@ -1,49 +1,19 @@
 import hashlib
 import os
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import ExitStack
 from dataclasses import replace
 from threading import Barrier
 from uuid import UUID, uuid4
 
 import pytest
-from fastapi.testclient import TestClient
 from sqlalchemy import func, select
-from sqlalchemy.orm import sessionmaker
 
 from app.core.config import Settings
 from app.db.models import CodeChunk, IndexFile, RepositoryFile, RepositoryIndex, RepositorySnapshot
-from app.main import create_app
 from app.services.embeddings.provider import MiniLMEmbedder
 from tests.fakes import FakeEmbedder
 
 pytestmark = pytest.mark.postgres
-
-
-@pytest.fixture
-def indexing_api(postgres, repository_client):
-    engine, _, url = postgres
-    with ExitStack() as stack:
-
-        def make(files, *, provider=None, **settings):
-            app = create_app(
-                Settings(
-                    _env_file=None,
-                    database_url=url.render_as_string(hide_password=False),
-                    **settings,
-                )
-            )
-            app.state.embedder = provider or FakeEmbedder()
-            github, _ = repository_client(files)
-            app.state.github_transport = github.http._transport
-            client = stack.enter_context(TestClient(app))
-            response = client.post(
-                "/api/v1/repository-snapshots", json={"repository_url": "https://github.com/o/r"}
-            )
-            assert response.status_code == 201, response.text
-            return client, app, response.json()["snapshot_id"], sessionmaker(engine)
-
-        yield make
 
 
 def index(client, snapshot):

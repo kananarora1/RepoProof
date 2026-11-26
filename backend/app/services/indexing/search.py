@@ -1,4 +1,5 @@
 import hashlib
+import math
 import re
 from dataclasses import asdict, dataclass
 from urllib.parse import quote
@@ -104,8 +105,9 @@ def search_index(
         raise IngestionError("embedding_failed", "Query embedding is missing.", 503)
     # Keep enough candidates to diversify even when the requested result count is small.
     pool_size = 100
+    distance = CodeChunk.embedding.cosine_distance(vector)
     base = (
-        select(CodeChunk, RepositoryFile.id, RepositoryFile.path)
+        select(CodeChunk, RepositoryFile.id, RepositoryFile.path, distance)
         .options(
             load_only(
                 CodeChunk.id,
@@ -131,12 +133,12 @@ def search_index(
         ).all()
     semantic = session.execute(
         base.order_by(
-            CodeChunk.embedding.cosine_distance(vector),
+            distance,
             RepositoryFile.path,
             CodeChunk.start_line,
         ).limit(pool_size)
     ).all()
-    rows = {chunk.id: (chunk, file_id, path) for chunk, file_id, path in lexical + semantic}
+    rows = {chunk.id: (chunk, file_id, path, d) for chunk, file_id, path, d in lexical + semantic}
     fused = fuse_ranks([row[0].id for row in lexical], [row[0].id for row in semantic])
     fused.sort(
         key=lambda item: (
@@ -145,14 +147,14 @@ def search_index(
             rows[item.chunk_id][0].start_line,
         )
     )
-    selected = select_diverse(
-        fused, {key: path for key, (_, _, path) in rows.items()}, request.limit
-    )
+    selected = select_diverse(fused, {key: row[2] for key, row in rows.items()}, request.limit)
     for item in selected:
-        chunk, file_id, _ = rows[item.chunk_id]
+        chunk, file_id, _, cosine_distance = rows[item.chunk_id]
         integrity_error = IngestionError(
             "source_integrity", "Stored source citation failed validation.", 409
         )
+        if cosine_distance is None or not math.isfinite(cosine_distance):
+            raise integrity_error
         file = session.get(RepositoryFile, file_id)
         if file is None:
             raise integrity_error
@@ -195,6 +197,7 @@ def search_index(
                 fusion_score=item.score,
                 lexical_rank=item.lexical_rank,
                 semantic_rank=item.semantic_rank,
+                semantic_similarity=max(-1.0, min(1.0, 1.0 - cosine_distance)),
             )
         )
     return response

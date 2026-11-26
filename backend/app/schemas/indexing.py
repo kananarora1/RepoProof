@@ -64,6 +64,7 @@ class SearchHit(BaseModel):
     fusion_score: float
     lexical_rank: int | None
     semantic_rank: int | None
+    semantic_similarity: float = Field(ge=-1, le=1, allow_inf_nan=False)
 
 
 class SearchResponse(BaseModel):

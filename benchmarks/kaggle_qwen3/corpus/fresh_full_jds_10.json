@@ -1,0 +1,1364 @@
+{
+  "version": "fresh-full-postings-20261126",
+  "selection": "Ten deliberately selected complete short postings across ten identified companies from the seed-17 raw sample. No model outputs inspected before labels frozen. No inference results used for selection. Not a random or representative test set.",
+  "source": "Arsh Koneru LinkedIn Job Postings 2023-2024, version 13",
+  "license": "Publisher lists CC BY-SA 4.0; original posting rights not independently verified. See benchmarks/jd_data/samples/ATTRIBUTION.md.",
+  "annotation_scope": "Selected critical facts and classifications; mixed multi-requirement lines avoid blanket category/priority labels. No claim of exhaustive requirement gold.",
+  "training_policy": "Reserve all ten complete source texts and job IDs from future SFT; raw pool membership does not authorize training on this evaluation set.",
+  "cases": [
+    {
+      "id": "linkedin_3884800882",
+      "split": "development",
+      "title": "Parts Inspector",
+      "company": "The Reserves Network",
+      "company_id": "61400.0",
+      "source_url": "https://www.kaggle.com/datasets/arshkon/linkedin-job-postings",
+      "source_version": 13,
+      "source_csv_row": 2436,
+      "job_id": "3884800882",
+      "sha256": "476848743072dd3965d799fe6a963993bc5605960a5ce8b480b06bf82caff89a",
+      "text": "Job Description\n\nParts Inspection – 2nd Shift\n\nPay Rate: $14.50 an hour\n\nLocation: Hodgenville, KY\n\nHours: 7:00pm – 7:00am, Monday – Friday\n\nA vehicle parts manufacturing company in Hodgenville, Kentucky, is hiring Parts Inspectors. This company offers full-time schedules, long-term growth opportunities, and just raised their starting pay. Apply today to reserve your path to success with The Reserves Network.\n\nParts Inspection Benefits And Perks\n\nTemp-to-hire opportunity with potential for career growth and stabilityWeekly Pay Weekends offPaid training providedMany of these roles are sit-down positions On-site position located in Hodgenville, just minutes outside of Elizabethtown Medical, dental, and vision insurance, as well as a 401K plan\n\nParts Inspection Responsibilities\n\nPerforming quality checksChecking for parts’ defects Measuring parts Recording data and updating Operators of results \n\nParts Inspection Qualifications\n\nHigh school diploma or GED 4 months of inspection experience preferred (quality control)Able to lift up to 40 pounds Able to work overtimeAble to sit for majority of schedule Must be able to pass a pre-employment screening \n\nYour New Organization: Join a team that values all employees and provides competitive compensation. Enjoy health, vision, and dental insurance plans. TRN fosters internal growth, has a great culture, and is dedicated to a fantastic mission.\n\nHow to Apply: Submit your application for consideration for this and other positions with The Reserves Network. Gain exclusive access to our mobile app for job notifications.\n\nYour Career Partner: The Reserves Network, a veteran-founded and family-owned company, specializes in connecting exceptional talent with rewarding opportunities. With extensive industry experience, we are dedicated to helping you achieve your professional goals and shine in your field.\n\nThe Reserves Network values diversity and encourages applicants from all backgrounds to apply. As an equal-opportunity employer, we foster an environment of respect, integrity, and trust in every aspect of employment.",
+      "annotation_status": "agent_authored_critical_checks_not_human_reviewed_gold",
+      "labels": [
+        {
+          "line": 1,
+          "kind": "context"
+        },
+        {
+          "line": 5,
+          "kind": "context"
+        },
+        {
+          "line": 11,
+          "kind": "context"
+        },
+        {
+          "line": 13,
+          "kind": "context"
+        },
+        {
+          "line": 17,
+          "kind": "context"
+        },
+        {
+          "line": 19,
+          "kind": "requirement",
+          "facts": [
+            "quality checks",
+            "parts’ defects",
+            "Measuring parts",
+            "Recording data"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 21,
+          "kind": "context"
+        },
+        {
+          "line": 23,
+          "kind": "requirement",
+          "facts": [
+            "High school diploma or GED",
+            "4 months",
+            "experience preferred",
+            "40 pounds",
+            "pre-employment screening"
+          ],
+          "terms": []
+        },
+        {
+          "line": 25,
+          "kind": "context"
+        },
+        {
+          "line": 27,
+          "kind": "context"
+        },
+        {
+          "line": 29,
+          "kind": "context"
+        },
+        {
+          "line": 31,
+          "kind": "context"
+        }
+      ]
+    },
+    {
+      "id": "linkedin_3885105385",
+      "split": "development",
+      "title": "PHYSICAL THERAPY ASSISTANT (PTA) - ROXBORO HEALTHCARE & REHABILITATION CENTER",
+      "company": "Liberty Healthcare and Rehabilitation Services",
+      "company_id": "53345529.0",
+      "source_url": "https://www.kaggle.com/datasets/arshkon/linkedin-job-postings",
+      "source_version": 13,
+      "source_csv_row": 5880,
+      "job_id": "3885105385",
+      "sha256": "886c2c5c1bd894258841f7c772a4783b9d18456ffa1c859d91b029c6a4327f50",
+      "text": "\nLiberty Cares\nWith Compassion\nAt Liberty Healthcare and Rehabilitation Services, we promote a challenging, but rewarding opportunity in a caring environment.\nWe are currently seeking an experienced:\n\nPHYSICAL THERAPY ASSISTANT (PTA)\nWork with a multidisciplinary team to insure a wonderful rehab experience for patients and their families by being responsive and individualizing treatment plans. Be able to work in a supportive rehab environment with progressive treatment modalities to address a variety of diseases and impairments. In-house therapy with local management support.\nJob Requirements:\nEDUCATION: Must be a graduate of an accredited Therapy program.\nCERTIFICATE / LICENSE: Must be licensed in the state of the SNF you will be working.\nEXPERIENCE: Previous rehab SNF experience is preferred.\nVisit www.libertyhealthcareandrehab.com for more information.\nBackground checks/drug-free workplace.\nEOE.\n#PM23 \nPI239198816",
+      "annotation_status": "agent_authored_critical_checks_not_human_reviewed_gold",
+      "labels": [
+        {
+          "line": 2,
+          "kind": "context"
+        },
+        {
+          "line": 3,
+          "kind": "context"
+        },
+        {
+          "line": 4,
+          "kind": "context"
+        },
+        {
+          "line": 8,
+          "kind": "requirement",
+          "facts": [
+            "individualizing treatment plans"
+          ],
+          "terms": []
+        },
+        {
+          "line": 9,
+          "kind": "context"
+        },
+        {
+          "line": 10,
+          "kind": "requirement",
+          "facts": [
+            "accredited Therapy program"
+          ],
+          "terms": [],
+          "priorities": [
+            "required"
+          ],
+          "categories": [
+            "education"
+          ],
+          "verifiability": [
+            "not_reliably_verifiable"
+          ]
+        },
+        {
+          "line": 11,
+          "kind": "requirement",
+          "facts": [
+            "licensed in the state of the SNF"
+          ],
+          "terms": [],
+          "priorities": [
+            "required"
+          ],
+          "categories": [
+            "certification"
+          ],
+          "verifiability": [
+            "not_reliably_verifiable"
+          ]
+        },
+        {
+          "line": 12,
+          "kind": "requirement",
+          "facts": [
+            "Previous rehab SNF experience"
+          ],
+          "terms": [],
+          "priorities": [
+            "preferred"
+          ],
+          "categories": [
+            "experience"
+          ],
+          "verifiability": [
+            "not_reliably_verifiable"
+          ]
+        },
+        {
+          "line": 13,
+          "kind": "context"
+        },
+        {
+          "line": 15,
+          "kind": "context"
+        },
+        {
+          "line": 16,
+          "kind": "context"
+        },
+        {
+          "line": 17,
+          "kind": "context"
+        }
+      ]
+    },
+    {
+      "id": "linkedin_3886835511",
+      "split": "development",
+      "title": "Technical Support Engineer (DevOps)",
+      "company": "Space Executive",
+      "company_id": "9389630.0",
+      "source_url": "https://www.kaggle.com/datasets/arshkon/linkedin-job-postings",
+      "source_version": 13,
+      "source_csv_row": 9667,
+      "job_id": "3886835511",
+      "sha256": "0de02a5ef143a140fead3a03f05cc43683e14603d94e67eae2943b56654cbacb",
+      "text": "My client, a Series B DevOps scale-up, specialising within the configuration of business applications and disrupting the technology world, is seeking a Technical Support Engineer to join their team.\nIn terms of salary, we are looking between $130,000-$140,000 (Negotiable). It is a fully remote position and you will be not be required to work on-call.\nProviding both an Open Source and an Enterprise SaaS products, my client enables business systems and IT professionals to manage their Systems' configuration holistically and efficiently. \nThe RoleAs a Support engineer, you will take a central role in my client's customer experience and communication with customers. \nYou will assist customers with questions on the technical details in the execution of their use-case(s) with for my client and influence them to implement best practices.\nRequirements:• Must have experience working on complicated technical products (Networking, DevOps, Cybersecurity, etc) and communicating with technical teams on the customer side(Developers, Technical IT teams, etc).• Must have experience supporting a B2B SaaS service.• Experience with any of the BizApps this client is currently supporting (Salesforce, NetSuite, Zendesk, Jira, Okta)",
+      "annotation_status": "agent_authored_critical_checks_not_human_reviewed_gold",
+      "labels": [
+        {
+          "line": 1,
+          "kind": "context"
+        },
+        {
+          "line": 3,
+          "kind": "context"
+        },
+        {
+          "line": 5,
+          "kind": "requirement",
+          "facts": [
+            "assist customers",
+            "best practices"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 6,
+          "kind": "requirement",
+          "facts": [
+            "B2B SaaS service"
+          ],
+          "terms": [
+            "Networking",
+            "DevOps",
+            "Cybersecurity",
+            "Salesforce",
+            "NetSuite",
+            "Zendesk",
+            "Jira",
+            "Okta"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linkedin_3891071402",
+      "split": "development",
+      "title": "Entry-level Information Technology (IT) Role",
+      "company": "The Job Network",
+      "company_id": "167757.0",
+      "source_url": "https://www.kaggle.com/datasets/arshkon/linkedin-job-postings",
+      "source_version": 13,
+      "source_csv_row": 25037,
+      "job_id": "3891071402",
+      "sha256": "96245a61ae9278586bf36fcc26b561ed7a0a33c328d32c171036b1c7d53e838d",
+      "text": "Year Up is a one-year or less, intensive job training program that provides young adults with in-classroom skill development, access to internships and/or job placement services, and personalized coaching and mentorship. Year Up participants also receive an educational stipend.\n\nThe program combines technical and professional training with access to internships and job placement support through our industry-leading talent placement firm YUPRO Placement. If you receive an internship, it may be at Harvard University, Wayfair, Salesforce, or Wellington Management among other leading organizations in the Greater Boston area.\n\nAre you eligible? You can apply to Year Up if you are:\n\n18-29 years oldA high school graduate or GED recipientEligible to work in the U.S.Available Monday-Friday throughout the duration of the programHighly motivated to learn technical and professional skillsHave not obtained a Bachelorʼs degree\n\nWhat will you gain? Professional business and communication skills, interviewing and networking skills, resume building, ongoing support and guidance to help you launch your career. Some coursework is eligible for college credit. During the internship phase, Year Up students earn an educational stipend of $525 per week.\n\nIn-depth classes include:\n\nBanking & Customer SuccessData AnalyticsHelpdesk/Desktop SupportInvestment OperationsProject Management Support\n\nGet the skills and opportunity you need to launch your professional career. 80% of Year Up graduates are employed and/or enrolled in postsecondary education within 4 months of graduation. Employed graduates earn an average starting salary of fifty-two thousand dollars per year. PandoLogic. Keywords: IT Assistant, Location: BOSTON, MA\n\n02108",
+      "annotation_status": "agent_authored_critical_checks_not_human_reviewed_gold",
+      "labels": [
+        {
+          "line": 1,
+          "kind": "context"
+        },
+        {
+          "line": 3,
+          "kind": "context"
+        },
+        {
+          "line": 7,
+          "kind": "requirement",
+          "facts": [
+            "18-29",
+            "high school graduate or GED",
+            "Eligible to work in the U.S.",
+            "Monday-Friday",
+            "Have not obtained a Bachelorʼs degree"
+          ],
+          "terms": []
+        },
+        {
+          "line": 9,
+          "kind": "context"
+        },
+        {
+          "line": 11,
+          "kind": "context"
+        },
+        {
+          "line": 13,
+          "kind": "context"
+        },
+        {
+          "line": 15,
+          "kind": "context"
+        },
+        {
+          "line": 17,
+          "kind": "context"
+        }
+      ]
+    },
+    {
+      "id": "linkedin_3898158929",
+      "split": "development",
+      "title": "C++ Engineer with Linux",
+      "company": "Laiba technology",
+      "company_id": "13328290.0",
+      "source_url": "https://www.kaggle.com/datasets/arshkon/linkedin-job-postings",
+      "source_version": 13,
+      "source_csv_row": 38441,
+      "job_id": "3898158929",
+      "sha256": "86438c4173b3821b25cd5913549b72bd01945bbd2c8ce400bbcb7d3e6c674fb5",
+      "text": "Job Title: C++ Engineer with Linux Experience\n\nLocation: [Insert Location]\n\nCompany Overview:\n[Company Name] is a leading technology company specializing in [specific industry or products]. We are dedicated to innovation, excellence, and providing cutting-edge solutions to our clients. Our team is comprised of talented individuals who are passionate about technology and driven to make a positive impact in the industry.\n\nJob Description:\n\nAs a C++ Engineer with Linux experience at [Company Name], you will play a crucial role in developing and maintaining high-performance software solutions. You will work closely with our engineering team to design, implement, test, and optimize software applications that meet the needs of our clients. Your expertise in C++ programming and Linux systems will be instrumental in ensuring the quality and efficiency of our software products.\n\nResponsibilities:\n\n1. Collaborate with cross-functional teams to understand project requirements and design software solutions.\n2. Develop and implement software applications using C++ programming language.\n3. Optimize software performance and ensure scalability.\n4. Debug and troubleshoot software issues, identifying and implementing solutions.\n5. Conduct code reviews and provide constructive feedback to team members.\n6. Write technical documentation for software applications.\n7. Stay updated with the latest industry trends and technologies related to C++ and Linux development.\n8. Participate in team meetings, discussions, and brainstorming sessions to contribute ideas and insights.\n\nQualifications:\n\n1. Bachelor's degree in Computer Science, Engineering, or related field.\n2. Proven experience in software development using C++.\n3. Strong knowledge of Linux operating systems and development tools.\n4. Experience with version control systems (e.g., Git) and software testing methodologies.\n5. Familiarity with Agile development methodologies is a plus.\n6. Excellent problem-solving skills and attention to detail.\n7. Strong communication and collaboration abilities.\n8. Ability to work independently and in a team environment.\n9. Demonstrated ability to learn new technologies and adapt to changing requirements.\n\nBenefits:\n\n- Competitive salary\n- Health, dental, and vision insurance\n- 401(k) retirement plan\n- Paid time off and holidays\n- Professional development opportunities\n- Friendly and collaborative work environment\n\nJoin our team at [Company Name] and be part of a dynamic and innovative company that values creativity, teamwork, and personal growth. Apply today to contribute your skills and expertise to exciting projects in the technology industry!",
+      "annotation_status": "agent_authored_critical_checks_not_human_reviewed_gold",
+      "labels": [
+        {
+          "line": 5,
+          "kind": "context"
+        },
+        {
+          "line": 6,
+          "kind": "context"
+        },
+        {
+          "line": 8,
+          "kind": "context"
+        },
+        {
+          "line": 12,
+          "kind": "context"
+        },
+        {
+          "line": 14,
+          "kind": "requirement",
+          "facts": [
+            "project requirements",
+            "design software solutions"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 15,
+          "kind": "requirement",
+          "facts": [
+            "Develop and implement software applications"
+          ],
+          "terms": [
+            "C++"
+          ],
+          "priorities": [
+            "unspecified"
+          ],
+          "categories": [
+            "technical"
+          ],
+          "verifiability": [
+            "potentially_verifiable"
+          ]
+        },
+        {
+          "line": 16,
+          "kind": "requirement",
+          "facts": [
+            "software performance",
+            "scalability"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 17,
+          "kind": "requirement",
+          "facts": [
+            "Debug and troubleshoot software issues"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 18,
+          "kind": "requirement",
+          "facts": [
+            "code reviews",
+            "constructive feedback"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 19,
+          "kind": "requirement",
+          "facts": [
+            "technical documentation"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 20,
+          "kind": "requirement",
+          "facts": [],
+          "terms": [
+            "C++",
+            "Linux"
+          ],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 21,
+          "kind": "requirement",
+          "facts": [
+            "team meetings",
+            "brainstorming sessions"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 23,
+          "kind": "context"
+        },
+        {
+          "line": 25,
+          "kind": "requirement",
+          "facts": [
+            "Bachelor's degree"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ],
+          "categories": [
+            "education"
+          ],
+          "verifiability": [
+            "not_reliably_verifiable"
+          ]
+        },
+        {
+          "line": 26,
+          "kind": "requirement",
+          "facts": [],
+          "terms": [
+            "C++"
+          ],
+          "priorities": [
+            "unspecified"
+          ],
+          "categories": [
+            "technical"
+          ],
+          "verifiability": [
+            "potentially_verifiable"
+          ]
+        },
+        {
+          "line": 27,
+          "kind": "requirement",
+          "facts": [],
+          "terms": [
+            "Linux"
+          ],
+          "priorities": [
+            "unspecified"
+          ],
+          "categories": [
+            "technical"
+          ],
+          "verifiability": [
+            "potentially_verifiable"
+          ]
+        },
+        {
+          "line": 28,
+          "kind": "requirement",
+          "facts": [],
+          "terms": [
+            "Git"
+          ],
+          "priorities": [
+            "unspecified"
+          ],
+          "categories": [
+            "technical"
+          ],
+          "verifiability": [
+            "potentially_verifiable"
+          ]
+        },
+        {
+          "line": 29,
+          "kind": "requirement",
+          "facts": [],
+          "terms": [
+            "Agile"
+          ],
+          "priorities": [
+            "preferred"
+          ],
+          "categories": [
+            "technical"
+          ],
+          "verifiability": [
+            "potentially_verifiable"
+          ]
+        },
+        {
+          "line": 30,
+          "kind": "requirement",
+          "facts": [
+            "problem-solving skills",
+            "attention to detail"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ],
+          "categories": [
+            "soft_skill"
+          ],
+          "verifiability": [
+            "not_reliably_verifiable"
+          ]
+        },
+        {
+          "line": 31,
+          "kind": "requirement",
+          "facts": [
+            "communication and collaboration"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ],
+          "categories": [
+            "soft_skill"
+          ],
+          "verifiability": [
+            "not_reliably_verifiable"
+          ]
+        },
+        {
+          "line": 32,
+          "kind": "requirement",
+          "facts": [
+            "independently",
+            "team environment"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ],
+          "categories": [
+            "soft_skill"
+          ],
+          "verifiability": [
+            "not_reliably_verifiable"
+          ]
+        },
+        {
+          "line": 33,
+          "kind": "requirement",
+          "facts": [
+            "learn new technologies",
+            "changing requirements"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 35,
+          "kind": "context"
+        },
+        {
+          "line": 37,
+          "kind": "context"
+        },
+        {
+          "line": 38,
+          "kind": "context"
+        },
+        {
+          "line": 39,
+          "kind": "context"
+        },
+        {
+          "line": 40,
+          "kind": "context"
+        },
+        {
+          "line": 41,
+          "kind": "context"
+        },
+        {
+          "line": 42,
+          "kind": "context"
+        },
+        {
+          "line": 44,
+          "kind": "context"
+        }
+      ]
+    },
+    {
+      "id": "linkedin_3899524400",
+      "split": "development",
+      "title": "New Business Associate (Entry Level) (PR-1258349:MAS)",
+      "company": "Pareto USA",
+      "company_id": "78102861.0",
+      "source_url": "https://www.kaggle.com/datasets/arshkon/linkedin-job-postings",
+      "source_version": 13,
+      "source_csv_row": 41490,
+      "job_id": "3899524400",
+      "sha256": "a3ad10ba960b8da2faa5698bdc10619a90dad85c18143b0ea2fe502e474008df",
+      "text": "This is an entry level graduate position that requires no experience!\nThe Role at a Glance:\nAs a New Business Associate you’ll:\nObtain a thorough knowledge of the company and its offeringUndertake extensive research of targeted industry experts and key decision makersUse public research tools and databases to prospect, potential customers,Perform prospect outreach – speak with key decision makers to schedule meetings and consultationsManage relationships with a range of leads in a variety of industriesNegotiate and engage regularly with clients and prospects\n Compensation and Perks\nCompetitive salary of $62,500Excellent $15K commission, taking your Y1 OTE to $80.5k!Team socials in a welcoming, inclusive cultureExcellent scope for progression- 9-12 months to Senior SDR!Yearly incentive trips to locations such as Bali and Iceland!401(k) contributionsGenerous PTO planLaptopLucrative bonus/incentive schemesMedical, vision and dental benefitsHybrid work structure\nRequirements:\nA full 4-year Bachelor’s degreeB2B Sales experience desirable, however not requiredAble to thrive in a fast paced, start-up environmentPossess exceptional communication and interpersonal skillsBusiness acumen\nPareto is committed to promoting equality, diversity and inclusion. We encourage and welcome applications from all, irrespective of background or circumstance. Our consultants are happy to discuss any adjustments you require in support of your application.",
+      "annotation_status": "agent_authored_critical_checks_not_human_reviewed_gold",
+      "labels": [
+        {
+          "line": 1,
+          "kind": "requirement",
+          "facts": [
+            "requires no experience"
+          ],
+          "terms": []
+        },
+        {
+          "line": 2,
+          "kind": "context"
+        },
+        {
+          "line": 3,
+          "kind": "context"
+        },
+        {
+          "line": 4,
+          "kind": "requirement",
+          "facts": [
+            "research tools and databases",
+            "prospect outreach",
+            "Negotiate"
+          ],
+          "terms": []
+        },
+        {
+          "line": 5,
+          "kind": "context"
+        },
+        {
+          "line": 6,
+          "kind": "context"
+        },
+        {
+          "line": 7,
+          "kind": "context"
+        },
+        {
+          "line": 8,
+          "kind": "requirement",
+          "facts": [
+            "4-year Bachelor’s degree",
+            "B2B Sales experience desirable, however not required",
+            "communication and interpersonal skills"
+          ],
+          "terms": []
+        },
+        {
+          "line": 9,
+          "kind": "context"
+        }
+      ]
+    },
+    {
+      "id": "linkedin_3900938886",
+      "split": "development",
+      "title": "Oracle ERP Cloud Functional Architect Level 2 (734409)",
+      "company": "W3Global",
+      "company_id": "1286891.0",
+      "source_url": "https://www.kaggle.com/datasets/arshkon/linkedin-job-postings",
+      "source_version": 13,
+      "source_csv_row": 44308,
+      "job_id": "3900938886",
+      "sha256": "c538c73bca4f520fc46a1874e1e9744744146fc8e66047100d65fbc9c26680b8",
+      "text": "Role: Oracle ERP Cloud Functional Architect Level 2\n\nLocation: Hybrid (Washington, DC)\n\nResponsibilities\n\nJob Description:\n\n' Manage all Functional aspects of Oracle Cloud implementation/support of the following modules: Cloud General Ledger, Cloud Accounts Payable, Cloud Accounts Receivable, Cloud Cash Management, Cloud Fixed Assets, Project Portfolio Management Cloud.\n\n' Analyze, design and configure best practice business needs through technology solutions\n\n' Interact with client teams to understand their requirement and design the robust solution\n\n' Develop an understanding of a client's current state process and develop future state technical recommendations.\n\n' Executing the day-to-day activities including process design, leading key configuration workshops, identifying Gaps, identify RICEW, and support testing\n\n' Participation in requirement gathering, analyzing business requirements, aligning business requirements and best practices to implement a functional solution\n\n' Contribute to continuous improvement and development of internal processes and intellectual property.\n\n' Define new and refine existing business processes\n\n' Participation in project planning, providing subject matter expertise, estimating work\n\nQualifications\n\nRequired:\n\n' The candidate should have a broad business background, good interpersonal communications skills and a thorough understanding of Oracle Fusion Cloud ERP.\n\n' 12+ years of experience in Oracle Cloud ERP/Oracle EBS with a minimum of 2+ full-lifecycle Oracle Cloud Financials implementation experience\n\n' Full life-cycle project development including Requirements, Design, Development, Testing and Roll-out\n\n' Knowledge of Enterprise Structures, module-specific configurations, ability to do requirement analysis and deliver functional design documents of the mentioned modules.\n\n' Ability to quickly understand the business requirement and to design functional concepts\n\n' Excellent analytical and problem-solving skills.\n\n' Demonstrates experience in multiple business processes, ability to architect and design technology solutions and manage cross functional teams, projects, vendor management.\n\n' Ability to Lead and design Cloud ERP Project solution, manage all aspects of Oracle Fusion and financial applications, support, and operations, including planning, designing, implementing, integrating, testing, and supporting and maintaining various functions.\n\nPreferred\n\n' Bachelor's degree\n\n' two years of experience with Oracle PPM Cloud and Grants are highly desirable\n\n' Familiarity with state/local government accounting, financial, budget and grant training",
+      "annotation_status": "agent_authored_critical_checks_not_human_reviewed_gold",
+      "labels": [
+        {
+          "line": 5,
+          "kind": "context"
+        },
+        {
+          "line": 7,
+          "kind": "context"
+        },
+        {
+          "line": 9,
+          "kind": "requirement",
+          "facts": [],
+          "terms": [
+            "Oracle Cloud",
+            "Cloud General Ledger",
+            "Cloud Accounts Payable",
+            "Cloud Accounts Receivable",
+            "Cloud Cash Management",
+            "Cloud Fixed Assets",
+            "Project Portfolio Management Cloud"
+          ],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 11,
+          "kind": "requirement",
+          "facts": [
+            "best practice business needs"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 13,
+          "kind": "requirement",
+          "facts": [
+            "client teams",
+            "robust solution"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 15,
+          "kind": "requirement",
+          "facts": [
+            "current state process",
+            "future state technical recommendations"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 17,
+          "kind": "requirement",
+          "facts": [
+            "configuration workshops",
+            "support testing"
+          ],
+          "terms": [
+            "RICEW"
+          ],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 19,
+          "kind": "requirement",
+          "facts": [
+            "requirement gathering",
+            "functional solution"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 21,
+          "kind": "requirement",
+          "facts": [
+            "continuous improvement",
+            "intellectual property"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 23,
+          "kind": "requirement",
+          "facts": [
+            "business processes"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 25,
+          "kind": "requirement",
+          "facts": [
+            "project planning",
+            "estimating work"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 27,
+          "kind": "context"
+        },
+        {
+          "line": 29,
+          "kind": "context"
+        },
+        {
+          "line": 31,
+          "kind": "requirement",
+          "facts": [],
+          "terms": [
+            "Oracle Fusion Cloud ERP"
+          ],
+          "priorities": [
+            "required"
+          ]
+        },
+        {
+          "line": 33,
+          "kind": "requirement",
+          "facts": [
+            "12+ years",
+            "minimum of 2+ full-lifecycle"
+          ],
+          "terms": [
+            "Oracle Cloud ERP",
+            "Oracle EBS"
+          ],
+          "priorities": [
+            "required"
+          ],
+          "categories": [
+            "experience"
+          ],
+          "verifiability": [
+            "not_reliably_verifiable"
+          ]
+        },
+        {
+          "line": 35,
+          "kind": "requirement",
+          "facts": [
+            "Requirements, Design, Development, Testing and Roll-out"
+          ],
+          "terms": [],
+          "priorities": [
+            "required"
+          ]
+        },
+        {
+          "line": 37,
+          "kind": "requirement",
+          "facts": [
+            "functional design documents"
+          ],
+          "terms": [],
+          "priorities": [
+            "required"
+          ]
+        },
+        {
+          "line": 39,
+          "kind": "requirement",
+          "facts": [
+            "business requirement",
+            "functional concepts"
+          ],
+          "terms": [],
+          "priorities": [
+            "required"
+          ]
+        },
+        {
+          "line": 41,
+          "kind": "requirement",
+          "facts": [
+            "analytical and problem-solving skills"
+          ],
+          "terms": [],
+          "priorities": [
+            "required"
+          ],
+          "categories": [
+            "soft_skill"
+          ],
+          "verifiability": [
+            "not_reliably_verifiable"
+          ]
+        },
+        {
+          "line": 43,
+          "kind": "requirement",
+          "facts": [
+            "cross functional teams",
+            "vendor management"
+          ],
+          "terms": [],
+          "priorities": [
+            "required"
+          ]
+        },
+        {
+          "line": 45,
+          "kind": "requirement",
+          "facts": [
+            "planning, designing, implementing, integrating, testing"
+          ],
+          "terms": [
+            "Oracle Fusion"
+          ],
+          "priorities": [
+            "required"
+          ]
+        },
+        {
+          "line": 47,
+          "kind": "context"
+        },
+        {
+          "line": 49,
+          "kind": "requirement",
+          "facts": [
+            "Bachelor's degree"
+          ],
+          "terms": [],
+          "priorities": [
+            "preferred"
+          ],
+          "categories": [
+            "education"
+          ],
+          "verifiability": [
+            "not_reliably_verifiable"
+          ]
+        },
+        {
+          "line": 51,
+          "kind": "requirement",
+          "facts": [
+            "two years"
+          ],
+          "terms": [
+            "Oracle PPM Cloud"
+          ],
+          "priorities": [
+            "preferred"
+          ],
+          "categories": [
+            "experience"
+          ],
+          "verifiability": [
+            "not_reliably_verifiable"
+          ]
+        },
+        {
+          "line": 53,
+          "kind": "requirement",
+          "facts": [
+            "state/local government accounting",
+            "grant training"
+          ],
+          "terms": [],
+          "priorities": [
+            "preferred"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linkedin_3904514074",
+      "split": "development",
+      "title": "Appian Developer",
+      "company": "Open Systems Technologies",
+      "company_id": "11655.0",
+      "source_url": "https://www.kaggle.com/datasets/arshkon/linkedin-job-postings",
+      "source_version": 13,
+      "source_csv_row": 91697,
+      "job_id": "3904514074",
+      "sha256": "1166203a7e0ebccef4e388f2f7afacde03aaf4b674bcf9a9c347f25b5ed5f0e9",
+      "text": "A financial firm is looking for an Appian Developer to join their team in in New York, NY.\n\nPay: $65-70/hr\n\nResponsibilities\n\nResponsible for the overall system design\n\nDocuments development requirements for database, applications, and operation system environment\n\nConsults with end users to test and debug applications to meet client needs\n\nServes as expertise in all aspects of design",
+      "annotation_status": "agent_authored_critical_checks_not_human_reviewed_gold",
+      "labels": [
+        {
+          "line": 3,
+          "kind": "context"
+        },
+        {
+          "line": 5,
+          "kind": "context"
+        },
+        {
+          "line": 7,
+          "kind": "requirement",
+          "facts": [
+            "overall system design"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 9,
+          "kind": "requirement",
+          "facts": [
+            "database, applications, and operation system environment"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 11,
+          "kind": "requirement",
+          "facts": [
+            "test and debug applications"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 13,
+          "kind": "requirement",
+          "facts": [
+            "all aspects of design"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linkedin_3904949372",
+      "split": "development",
+      "title": "Financial Reporting Analyst",
+      "company": "Dice",
+      "company_id": "6849.0",
+      "source_url": "https://www.kaggle.com/datasets/arshkon/linkedin-job-postings",
+      "source_version": 13,
+      "source_csv_row": 96586,
+      "job_id": "3904949372",
+      "sha256": "5ae4bb7dd688d38e35382e5168dba6efad03d766e4cfa68141dbb4f4a2fde8c9",
+      "text": "Dice is the leading career destination for tech experts at every stage of their careers. Our client, TalTeam, is seeking the following. Apply via Dice today!\n\nDescription:\n\nTo assist in the reporting of Client business units' financial results to the Client Experiences Segment Reporting team.\n\nThe position exists because financial information is to be maintained in SAP and reported to the Segment to facilitate the dissemination of information to shareholders.\n\nDSE is a collection of travel related excursion type businesses with unique accounting associated with travel & trip excursions.\n\nCreate, review, and post journal entries\n\nReconcile balance sheet accounts\n\nWork with TWDC UK and/or US Tax to safeguard the Consolidated Client Tax and Legal Structures\n\nProvide quarterly financial statement analysis to DPEP Segment Reporting\n\nPrepare ad hoc tax and/or financial analysis to TWDC Tax and Finance partners\n\nComplete Governmental Reporting forms for foreign entities\n\nComplete account reconciliation assignment process\n\nOrganize and lead business units' MCS questionnaire processes\n\nRecord revenue and expenses associated with DSE trip termination using the Revenue Recognition system\n\nWork with Travel Operations and DSE IT partners to research and resolve system issues within the Seaware Full Reservation system\n\nWork directly with PwC regarding UK Statutory filing for several DSE entities\n\nWork directly with PwC regarding business units' portions of TWDC annual audit\n\nComplete special research projects as needed\n\nRequired Education:-\n\nBA/BS\n\nFinancial Reporting Analyst",
+      "annotation_status": "agent_authored_critical_checks_not_human_reviewed_gold",
+      "labels": [
+        {
+          "line": 1,
+          "kind": "context"
+        },
+        {
+          "line": 3,
+          "kind": "context"
+        },
+        {
+          "line": 5,
+          "kind": "requirement",
+          "facts": [
+            "financial results"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 7,
+          "kind": "requirement",
+          "facts": [],
+          "terms": [
+            "SAP"
+          ],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 9,
+          "kind": "context"
+        },
+        {
+          "line": 11,
+          "kind": "requirement",
+          "facts": [
+            "journal entries"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 13,
+          "kind": "requirement",
+          "facts": [
+            "balance sheet accounts"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 15,
+          "kind": "requirement",
+          "facts": [
+            "UK and/or US Tax"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 17,
+          "kind": "requirement",
+          "facts": [
+            "quarterly financial statement analysis"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 19,
+          "kind": "requirement",
+          "facts": [
+            "tax and/or financial analysis"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 21,
+          "kind": "requirement",
+          "facts": [
+            "Governmental Reporting forms",
+            "foreign entities"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 23,
+          "kind": "requirement",
+          "facts": [
+            "account reconciliation"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 25,
+          "kind": "requirement",
+          "facts": [
+            "MCS questionnaire"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 27,
+          "kind": "requirement",
+          "facts": [
+            "revenue and expenses"
+          ],
+          "terms": [
+            "Revenue Recognition"
+          ],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 29,
+          "kind": "requirement",
+          "facts": [
+            "research and resolve system issues"
+          ],
+          "terms": [
+            "Seaware"
+          ],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 31,
+          "kind": "requirement",
+          "facts": [
+            "UK Statutory filing"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 33,
+          "kind": "requirement",
+          "facts": [
+            "annual audit"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 35,
+          "kind": "requirement",
+          "facts": [
+            "special research projects"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 37,
+          "kind": "context"
+        },
+        {
+          "line": 39,
+          "kind": "requirement",
+          "facts": [
+            "BA/BS"
+          ],
+          "terms": [],
+          "priorities": [
+            "required"
+          ],
+          "categories": [
+            "education"
+          ],
+          "verifiability": [
+            "not_reliably_verifiable"
+          ]
+        },
+        {
+          "line": 41,
+          "kind": "context"
+        }
+      ]
+    },
+    {
+      "id": "linkedin_3905254364",
+      "split": "development",
+      "title": "Informatica EDI BA ",
+      "company": "Key Resource Group",
+      "company_id": "84135189.0",
+      "source_url": "https://www.kaggle.com/datasets/arshkon/linkedin-job-postings",
+      "source_version": 13,
+      "source_csv_row": 101893,
+      "job_id": "3905254364",
+      "sha256": "e0650092b3f8a3727468388eba133a1b8120bcb0e2681564a1c9d1166a580b53",
+      "text": "Informatica/EDI Business Analyst - Contract \nThis person will be part of a team to convert a legacy EDI system to Informatica DT/Cloud. \nThe Informatica/EDI Business Analyst will work end to end to convert maps and applications to Informatica DT/Cloud. \n100% remote contract. Multi-year project. \nDuties and responsiblitiles include:Read/understand EDI specifications/requirements and compare to existing maps, define updates/changes needed to maps. EDI development in InformaticaEDI testing (SIT and UAT)Deployment / Go-Live' implementation process, steps\nRequirements:End to end knowledge of EDI systemsInformatica DT / B2B applications (on-prem or cloud)X12 and EdifactAbility to work with a canonical modelAbility to work with data in a complex environment",
+      "annotation_status": "agent_authored_critical_checks_not_human_reviewed_gold",
+      "labels": [
+        {
+          "line": 2,
+          "kind": "requirement",
+          "facts": [
+            "legacy EDI system"
+          ],
+          "terms": [
+            "Informatica DT/Cloud"
+          ],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 3,
+          "kind": "requirement",
+          "facts": [
+            "convert maps and applications"
+          ],
+          "terms": [
+            "Informatica DT/Cloud"
+          ],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 5,
+          "kind": "requirement",
+          "facts": [
+            "SIT and UAT",
+            "Deployment / Go-Live'"
+          ],
+          "terms": [
+            "EDI",
+            "Informatica",
+            "SIT",
+            "UAT"
+          ],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 6,
+          "kind": "requirement",
+          "facts": [
+            "canonical model"
+          ],
+          "terms": [
+            "EDI",
+            "Informatica DT",
+            "B2B",
+            "X12",
+            "Edifact"
+          ]
+        }
+      ]
+    }
+  ]
+}

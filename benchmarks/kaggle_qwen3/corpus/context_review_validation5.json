@@ -1,0 +1,436 @@
+{
+  "version": "context-review-v2-validation",
+  "selection": "Five deliberately selected complete postings across five additional companies. No company overlap with the prior fifteen full postings. Fixed checks before inference; no output-guided relabeling. Not representative sampling.",
+  "annotation_scope": "Partial agent-authored source-based critical checks, not exhaustive human-reviewed gold. Packed mixed classifications have no blanket priority expectation.",
+  "training_policy": "Reserve these texts and IDs from SFT.",
+  "license": "Publisher lists CC BY-SA 4.0; see benchmarks/jd_data/samples/ATTRIBUTION.md. Underlying posting rights not independently verified.",
+  "cases": [
+    {
+      "id": "validation2_3884434421",
+      "split": "heldout",
+      "title": "Senior Accountant",
+      "company": "Pave Talent",
+      "company_id": "33457388.0",
+      "job_id": "3884434421",
+      "source_url": "https://www.kaggle.com/datasets/arshkon/linkedin-job-postings",
+      "source_version": 13,
+      "source_csv_row": 1222,
+      "sha256": "f4edb9ec8befe22dd80c5a626bbd62896a70ce711fb267b3afe0252bbb4283d8",
+      "text": "Position Overview:\nWe are seeking a diligent Senior Accountant to join our finance team. This role is pivotal in supporting our financial management through inventory control, financial reporting, and operational cost analysis. The ideal candidate will be a detail-oriented individual with a knack for numbers and a passion for improving financial processes.\nKey Responsibilities:\nFacilitate monthly financial closing by preparing necessary journal entries.Conduct balance sheet account reconciliations and perform roll-forward analyses.Contribute to the establishment of internal controls and support compliance with financial regulations.Ensure accurate documentation is maintained for compliance with financial standards.Analyze data from financial systems to assess costs related to business operations, including product manufacturing, labor, and overhead expenses.Oversee inventory accounting practices to ensure transactions are recorded accurately.Engage in detailed operational cost analysis to identify areas for financial optimization.Manage the organization's fixed asset register and assist in asset tracking.Collaborate with auditing teams to facilitate internal and external audit processes.Support the payroll administration process.Participate in the annual budgeting and financial forecasting exercises.Undertake additional finance-related tasks as required.\nQualifications:\nA Bachelor’s degree in Accounting, Finance, or a related field.At least 3-5 years of experience in a finance role within a manufacturing or similar operational context.Proficient in the use of ERP systems and advanced Microsoft Excel.Demonstrated ability in financial analysis and possessing a strong analytical mindset.Comprehensive understanding of accounting principles, financial processes, and budgeting.Excellent organizational skills, with the capacity to prioritize effectively.Commitment to maintaining high accuracy and attention to detail.\nThis opportunity is perfect for a finance professional looking to contribute to the core financial operations of a dynamic organization. If you are a self-starter with a passion for accounting and financial analysis, we encourage you to apply.",
+      "annotation_status": "agent_authored_critical_checks_not_human_reviewed_gold",
+      "labels": [
+        {
+          "line": 1,
+          "kind": "context"
+        },
+        {
+          "line": 2,
+          "kind": "requirement",
+          "facts": [
+            "inventory control",
+            "financial reporting",
+            "operational cost analysis"
+          ],
+          "terms": []
+        },
+        {
+          "line": 3,
+          "kind": "context"
+        },
+        {
+          "line": 4,
+          "kind": "requirement",
+          "facts": [
+            "journal entries",
+            "balance sheet account reconciliations",
+            "internal controls",
+            "product manufacturing, labor, and overhead",
+            "inventory accounting",
+            "fixed asset register",
+            "payroll administration",
+            "annual budgeting",
+            "financial forecasting"
+          ],
+          "terms": []
+        },
+        {
+          "line": 5,
+          "kind": "context"
+        },
+        {
+          "line": 6,
+          "kind": "requirement",
+          "facts": [
+            "Bachelor’s degree",
+            "3-5 years",
+            "manufacturing",
+            "ERP systems",
+            "Microsoft Excel",
+            "financial analysis",
+            "accounting principles",
+            "prioritize effectively",
+            "attention to detail"
+          ],
+          "terms": [
+            "ERP",
+            "Microsoft Excel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "validation2_3884910776",
+      "split": "heldout",
+      "title": "Licensed Practical Nurse (LPN)",
+      "company": "Ciena Healthcare",
+      "company_id": "10638654.0",
+      "job_id": "3884910776",
+      "source_url": "https://www.kaggle.com/datasets/arshkon/linkedin-job-postings",
+      "source_version": 13,
+      "source_csv_row": 4317,
+      "sha256": "ceb1dd1554a32a1ab1da46c51f87204823ba2d4555eebe247f85e8b7c24d59c0",
+      "text": "7p-7:30a, 3:00pm-11:30p, \n\nWant to make a difference in someone’s life every day? As a licensed practical nurse (LPN) with Regency St. Clair Shores you will work as part of a team providing skilled nursing and short-term rehabilitation care to our valued guests. If you have patience, compassion and a desire to care for guests in a gentle and empathetic way, you will love this role.\n\nAt Ciena Healthcare, we take care of you too, with an attractive benefit package including:\n\nCompetitive payLife Insurance401K with matching fundsHealth insuranceAFLACEmployee discountsTuition ReimbursementSPOTLIGHT, our virtual community and rewards and recognitions program, exclusively for Ciena staff membersIn addition, we will help you advance your career with tuition reimbursement, discounts and other supportYou will join an experienced, hard-working team that values communication and strong teamwork abilities\n\n\nResponsibilities\n\nThe Licensed Practical Nurse (LPN) plans, coordinates, provides and manages nursing care services and health education to nursing home guestsSupervise the care/services provided by Certified Nursing Assistants (CNA)/State-Tested Nursing Assistants (STNA) and other team members who care for guestsProvide safe and accurate medication-related interventions to guestsAssess the health of guests and notify the physician of changes in status. Promptly implement new ordersSelect and institute appropriate nursing interventions to stabilize a guest’s condition and/or prevent complicationsContribute to the guest’s assessment (MDS/CAA’s) and the development of a plan of care\n\n\nQualifications\n\n1-3 years of experience in a long-term care setting preferredCurrent Licensed Practical Nurse (LPN) licensure in the stateCPR certification\n\n\nAbout Ciena Healthcare\n\nCiena Healthcare is Michigan’s largest provider of skilled nursing and rehabilitation care services.\n\nWe serve our residents with compassion, concern, and excellence, believing that every one of them is a unique person who deserves our best each day that we care for them. If you have a passion for improving the lives of those around you and working with others who feel the same way, Ciena is the place for you!\n\n#IND123",
+      "annotation_status": "agent_authored_critical_checks_not_human_reviewed_gold",
+      "labels": [
+        {
+          "line": 3,
+          "kind": "requirement",
+          "facts": [
+            "skilled nursing",
+            "short-term rehabilitation care",
+            "patience, compassion"
+          ],
+          "terms": []
+        },
+        {
+          "line": 5,
+          "kind": "context"
+        },
+        {
+          "line": 7,
+          "kind": "context"
+        },
+        {
+          "line": 10,
+          "kind": "context"
+        },
+        {
+          "line": 12,
+          "kind": "requirement",
+          "facts": [
+            "plans, coordinates, provides and manages nursing care",
+            "Supervise the care/services",
+            "safe and accurate medication-related interventions",
+            "notify the physician",
+            "Promptly implement new orders",
+            "prevent complications",
+            "development of a plan of care"
+          ],
+          "terms": []
+        },
+        {
+          "line": 15,
+          "kind": "context"
+        },
+        {
+          "line": 17,
+          "kind": "requirement",
+          "facts": [
+            "1-3 years",
+            "long-term care setting preferred",
+            "Current Licensed Practical Nurse (LPN) licensure",
+            "CPR certification"
+          ],
+          "terms": [
+            "LPN",
+            "CPR"
+          ]
+        },
+        {
+          "line": 20,
+          "kind": "context"
+        },
+        {
+          "line": 22,
+          "kind": "context"
+        },
+        {
+          "line": 26,
+          "kind": "context"
+        }
+      ]
+    },
+    {
+      "id": "validation2_3887879791",
+      "split": "heldout",
+      "title": "Sr. Business System Analyst",
+      "company": "Times Microwave Systems",
+      "company_id": "1173099.0",
+      "job_id": "3887879791",
+      "source_url": "https://www.kaggle.com/datasets/arshkon/linkedin-job-postings",
+      "source_version": 13,
+      "source_csv_row": 14712,
+      "sha256": "fd33738400a6d40a97379acf0615f321e50b34bbd03ad0662f053f8a3b2c0a86",
+      "text": "Summary\n\nThe Business System Analyst - Customer Service Solutions will play a critical role in enhancing our customer service capabilities through the effective use of technology. This position involves working closely with both the customer service and Ops Tech department to develop and implement systems that meet the dynamic needs of our customers. The ideal candidate will have a strong background in system analysis, a deep understanding of customer service processes, and the ability to translate business requirements into technical solutions.\n\nEssential Duties And Responsibilities\n\nConduct thorough analyses of current customer service processes and systems, identifying areas for improvement and innovation.Collaborate with stakeholders across the organization to gather and define requirements for new customer service solutions.Design and implement systems that enhance customer satisfaction, streamline operations, and improve response times.Serve as a liaison between the customer service and Ops tech departments, ensuring clear communication and effective implementation of IT solutions.Develop and maintain detailed documentation for customer service systems, including requirements, system designs, and user manuals.Monitor the performance of implemented solutions, gathering feedback from users, and adjusting as necessary.Stay up to date with the latest technologies and trends in customer service and system analysis to recommend improvements and innovations.Facilitate training sessions for customer service staff on new systems and technologies.\n\nJob Requirements\n\nBachelor’s degree in information technology, Business Administration, or a related field.5-10 years of experience as a Business System Analyst, with a focus on customer service solutions.Strong understanding of customer service processes and how they can be improved through technology.Experience with EDI system design and implementation preferred.Excellent analytical and problem-solving skills.Ability to communicate complex technical ideas to non-technical stakeholders.Proficiency in relevant software and applications, such as CRM systems and data analysis tools.Strong project management skills, with the ability to lead projects from conception to completion",
+      "annotation_status": "agent_authored_critical_checks_not_human_reviewed_gold",
+      "labels": [
+        {
+          "line": 1,
+          "kind": "context"
+        },
+        {
+          "line": 3,
+          "kind": "requirement",
+          "facts": [
+            "develop and implement systems",
+            "translate business requirements into technical solutions"
+          ],
+          "terms": []
+        },
+        {
+          "line": 5,
+          "kind": "context"
+        },
+        {
+          "line": 7,
+          "kind": "requirement",
+          "facts": [
+            "analyses of current customer service processes",
+            "gather and define requirements",
+            "Design and implement systems",
+            "detailed documentation",
+            "user manuals",
+            "gathering feedback",
+            "recommend improvements",
+            "Facilitate training sessions"
+          ],
+          "terms": []
+        },
+        {
+          "line": 9,
+          "kind": "context"
+        },
+        {
+          "line": 11,
+          "kind": "requirement",
+          "facts": [
+            "Bachelor’s degree",
+            "5-10 years",
+            "EDI system design and implementation preferred",
+            "non-technical stakeholders",
+            "CRM systems",
+            "data analysis tools",
+            "conception to completion"
+          ],
+          "terms": [
+            "EDI",
+            "CRM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "validation2_3889416425",
+      "split": "heldout",
+      "title": "Manager, Software Engineering (Open to Remote)",
+      "company": "Talentify.io",
+      "company_id": "2204084.0",
+      "job_id": "3889416425",
+      "source_url": "https://www.kaggle.com/datasets/arshkon/linkedin-job-postings",
+      "source_version": 13,
+      "source_csv_row": 21176,
+      "sha256": "b5b5a742cdb3e366a4654e5e6df27bc11f0dca8ff3db406a334e0ca8802d4e7f",
+      "text": "Employer Industry: Building Solutions\n\nWhy Consider This Job Opportunity\n\n Salary up to $171600 Opportunity for career advancement and growth within the organization Remote work availability during core hours Quarterly bonuses or commission Comprehensive benefits package Recognition and rewards for outstanding performance\n\nWhat To Expect (Job Responsibilities)\n\n Ensure quality, timeliness, and cost of software projects meet client and business requirements Provide oversight and leadership to a team of software developers and quality engineers Champion and ensure adherence to development strategies, standards, policies, tools, and procedures Lead development efforts across Agile teams with shared resources Collaborate with Product Managers to navigate scope, commitments, release timeline, or other project variables\n\nWhat Is Required (Qualifications)\n\n Bachelor’s degree in computer science or technology, information systems or software engineering 5 – 7 years of managing agile software engineering teams building desktop and SaaS products Experience with delivering software products using Microsoft technologies Deep understanding of the Software Development Life Cycle and Agile methodologies Familiarity with tools and technologies in areas such as issue tracking, builds, delivery, documentation, and release management\n\nHow To Stand Out (Preferred Qualifications)\n\n Experience with legacy application modernization to cloud native Familiarity with the residential construction industry Experience with leading full stack development teams Experience working with offshore resources Identify opportunities to enhance work processes across globally distributed teams\n\n#BuildingSolutions #SoftwareEngineering #CareerGrowth #RemoteWork #CompetitivePay\n\nAt Talentify, we prioritize candidate privacy and champion equal-opportunity employment. Central to our mission is our partnership with companies that share this commitment. We aim to foster a fair, transparent, and secure hiring environment for all. If you encounter any employer not adhering to these principles, please bring it to our attention immediately. Talentify is not the EOR (Employer of Record) for this position. Our role in this specific opportunity is to connect outstanding candidates with a top-tier employer.\n\nTalentify helps candidates around the world to discover and stay focused on the jobs they want until they can complete a full application in the hiring company career page/ATS.",
+      "annotation_status": "agent_authored_critical_checks_not_human_reviewed_gold",
+      "labels": [
+        {
+          "line": 1,
+          "kind": "context"
+        },
+        {
+          "line": 3,
+          "kind": "context"
+        },
+        {
+          "line": 5,
+          "kind": "context"
+        },
+        {
+          "line": 7,
+          "kind": "context"
+        },
+        {
+          "line": 9,
+          "kind": "requirement",
+          "facts": [
+            "quality, timeliness, and cost",
+            "software developers and quality engineers",
+            "development strategies",
+            "Agile teams",
+            "Product Managers",
+            "release timeline"
+          ],
+          "terms": [
+            "Agile"
+          ],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 11,
+          "kind": "context"
+        },
+        {
+          "line": 13,
+          "kind": "requirement",
+          "facts": [
+            "Bachelor’s degree",
+            "5 – 7 years",
+            "desktop and SaaS products",
+            "Microsoft technologies",
+            "Software Development Life Cycle",
+            "Agile methodologies",
+            "release management"
+          ],
+          "terms": [
+            "SaaS",
+            "Microsoft",
+            "Agile"
+          ],
+          "priorities": [
+            "required"
+          ]
+        },
+        {
+          "line": 15,
+          "kind": "context"
+        },
+        {
+          "line": 17,
+          "kind": "requirement",
+          "facts": [
+            "legacy application modernization",
+            "cloud native",
+            "residential construction",
+            "full stack development",
+            "offshore resources",
+            "globally distributed teams"
+          ],
+          "terms": [],
+          "priorities": [
+            "preferred"
+          ]
+        },
+        {
+          "line": 19,
+          "kind": "context"
+        },
+        {
+          "line": 21,
+          "kind": "context"
+        },
+        {
+          "line": 23,
+          "kind": "context"
+        }
+      ]
+    },
+    {
+      "id": "validation2_3898171989",
+      "split": "heldout",
+      "title": "Package Handler - Part Time (Warehouse like)",
+      "company": "FedEx Ground",
+      "company_id": "1668.0",
+      "job_id": "3898171989",
+      "source_url": "https://www.kaggle.com/datasets/arshkon/linkedin-job-postings",
+      "source_version": 13,
+      "source_csv_row": 40236,
+      "sha256": "13385f68de7de4b4c6d005c25309f829beee9f45e8a5c105fa2b3be84dcd42e9",
+      "text": "IMMEDIATE OPENINGS!\n\nCome for a job and stay for a career! FedEx Ground is part of the rapidly growing warehouse and transportation sector that helps keep America, and our economy, moving. Be part of a winning team and workplace community that cares about who you are as an individual, and your safety in the workplace.\n\nPerks And Benefits At FedEx Ground\n\nCompetitive wages beginning at $16.75 per hour paid weekly for both full and part time opportunities$5,250 tuition reimbursement every year with no lifetime cap! All employees are eligible for this awesome benefit on their first day of employment!Generous paid time off program – work your way up to 5 weeks of PTO a year!Medical, dental and vision benefits after a short waiting period.Flexible scheduling that helps balance your work and personal life.Valuable employee discounts on things like cell phone plans, electronics, cars and restaurants.Free Purple Pathways career development program for all FedEx Ground employees.Paid parental leave for both moms and dads!Employee networks, and diversity, equity and inclusion programs available for all employees. \n\nWhat You Can Expect At FedEx Ground\n\nFast paced and physical warehouse work – why pay for a gym membership when you can get paid while working out?Warehouse duties include loading, unloading, and sorting of packages of various sizes.Part time FedEx Ground employees work one shift a day; full time FedEx Ground employees work two shifts.Shift lengths vary based on package volume – generally part time employees work between 3 and 6 hours a day. Full time employees can expect to work between 6 and 10 hours.Overtime paid after 40 hours a week.\n\nEEO Statement \n\nFedEx Ground is an equal opportunity / affirmative action employer (Minorities/Females/Disability/Veterans) committed to a diverse workforce.\n\nReasonable accommodations are available for qualified individuals with disabilities.\n\nThis location accepts applications ongoing if the position is posted.\n\nJoin our PM team today!\n\nAddress: 233 Cravens Road\n\nCity: Missouri City\n\nState: TX\n\nZip Code: 77489\n\nLocation: FXG-US/USA/P773/Sugar Land Colocation\n\nReq ID: P25-6691-44",
+      "annotation_status": "agent_authored_critical_checks_not_human_reviewed_gold",
+      "labels": [
+        {
+          "line": 1,
+          "kind": "context"
+        },
+        {
+          "line": 3,
+          "kind": "context"
+        },
+        {
+          "line": 5,
+          "kind": "context"
+        },
+        {
+          "line": 7,
+          "kind": "context"
+        },
+        {
+          "line": 9,
+          "kind": "context"
+        },
+        {
+          "line": 11,
+          "kind": "requirement",
+          "facts": [
+            "loading, unloading, and sorting of packages",
+            "one shift a day",
+            "two shifts",
+            "3 and 6 hours",
+            "6 and 10 hours",
+            "Overtime paid after 40 hours"
+          ],
+          "terms": [],
+          "priorities": [
+            "unspecified"
+          ]
+        },
+        {
+          "line": 13,
+          "kind": "context"
+        },
+        {
+          "line": 15,
+          "kind": "context"
+        },
+        {
+          "line": 17,
+          "kind": "context"
+        },
+        {
+          "line": 19,
+          "kind": "context"
+        },
+        {
+          "line": 21,
+          "kind": "context"
+        },
+        {
+          "line": 23,
+          "kind": "context"
+        },
+        {
+          "line": 25,
+          "kind": "context"
+        },
+        {
+          "line": 27,
+          "kind": "context"
+        },
+        {
+          "line": 29,
+          "kind": "context"
+        },
+        {
+          "line": 31,
+          "kind": "context"
+        },
+        {
+          "line": 33,
+          "kind": "context"
+        }
+      ]
+    }
+  ]
+}

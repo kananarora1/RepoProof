@@ -1,0 +1,152 @@
+{
+  "provenance": "Transcribed from saved Kaggle COMPARISON_JSON logs and individual output preview; raw archive remains on Kaggle, not downloaded locally.",
+  "run_url": "https://www.kaggle.com/code/kananarora1/repoproof-accuracy-comparison?scriptVersionId=374365828",
+  "status": "Successfully ran in 1583.3s",
+  "decision": "Not adopted as backend default: aggregate gate passed, but context false positives increased. Candidate isolated for reproducibility.",
+  "comparison": {
+    "control_development": {
+      "critical_passed": 598,
+      "critical_total": 732,
+      "original_passed": 16,
+      "original_total": 16,
+      "original_failed": [],
+      "median_seconds": 12.6685,
+      "failure_rules": {
+        "category": 8,
+        "context_not_requirement": 6,
+        "named_concept": 14,
+        "priority": 37,
+        "requirement_present": 19,
+        "retained_fact": 46,
+        "verifiability": 4
+      }
+    },
+    "candidate_development": {
+      "critical_passed": 665,
+      "critical_total": 732,
+      "original_passed": 16,
+      "original_total": 16,
+      "original_failed": [],
+      "median_seconds": 17.069499999999998,
+      "failure_rules": {
+        "category": 6,
+        "context_not_requirement": 9,
+        "named_concept": 14,
+        "priority": 18,
+        "requirement_present": 4,
+        "retained_fact": 14,
+        "verifiability": 2
+      }
+    },
+    "control_heldout": {
+      "critical_passed": 72,
+      "critical_total": 107,
+      "original_passed": 0,
+      "original_total": 0,
+      "original_failed": [],
+      "median_seconds": 17.681,
+      "failure_rules": {
+        "context_not_requirement": 1,
+        "named_concept": 6,
+        "priority": 1,
+        "requirement_present": 6,
+        "retained_fact": 20,
+        "verifiability": 1
+      }
+    },
+    "candidate_heldout": {
+      "critical_passed": 86,
+      "critical_total": 107,
+      "original_passed": 0,
+      "original_total": 0,
+      "original_failed": [],
+      "median_seconds": 22.796,
+      "failure_rules": {
+        "context_not_requirement": 6,
+        "named_concept": 6,
+        "priority": 1,
+        "requirement_present": 2,
+        "retained_fact": 6
+      }
+    }
+  },
+  "validation_per_case": [
+    {
+      "id": "validation_3835671506",
+      "control_passed": 7,
+      "candidate_passed": 11,
+      "total": 18,
+      "control_requirements": 0,
+      "candidate_requirements": 1
+    },
+    {
+      "id": "validation_3886880758",
+      "control_passed": 13,
+      "candidate_passed": 13,
+      "total": 13,
+      "control_requirements": 1,
+      "candidate_requirements": 1
+    },
+    {
+      "id": "validation_3886899343",
+      "control_passed": 24,
+      "candidate_passed": 24,
+      "total": 31,
+      "control_requirements": 5,
+      "candidate_requirements": 5
+    },
+    {
+      "id": "validation_3905868818",
+      "control_passed": 10,
+      "candidate_passed": 15,
+      "total": 15,
+      "control_requirements": 1,
+      "candidate_requirements": 2
+    },
+    {
+      "id": "validation_3891273788",
+      "control_passed": 18,
+      "candidate_passed": 23,
+      "total": 30,
+      "control_requirements": 1,
+      "candidate_requirements": 8
+    }
+  ],
+  "context_false_positive_audit": {
+    "candidate_case": "validation_3891273788",
+    "source_lines": [
+      21,
+      25,
+      29,
+      31,
+      33,
+      35
+    ],
+    "additional_failure": {
+      "line": 17,
+      "rule": "priority",
+      "expected": [
+        "required"
+      ]
+    },
+    "provenance": "Individual candidate public_validation_3891273788.log preview"
+  },
+  "subgroups": {
+    "seen_excerpts": {
+      "control_passed": 311,
+      "candidate_passed": 312,
+      "total": 330
+    },
+    "previous_full_postings": {
+      "control_passed": 287,
+      "candidate_passed": 353,
+      "total": 402
+    }
+  },
+  "limitations": [
+    "Selected agent-authored partial checks, not exhaustive expert gold or population accuracy.",
+    "Temperature zero does not establish cross-run reproducibility: fresh control scored 287/402 on full postings versus earlier 275/402.",
+    "Development medians include the original 16 cases; validation medians use only five additional postings.",
+    "No labels or submitted source hashes changed after inference."
+  ]
+}

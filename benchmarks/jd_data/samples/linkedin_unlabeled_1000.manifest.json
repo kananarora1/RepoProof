@@ -1,0 +1,20 @@
+{
+  "source_url": "https://www.kaggle.com/datasets/arshkon/linkedin-job-postings",
+  "download_url": "https://www.kaggle.com/api/v1/datasets/download/arshkon/linkedin-job-postings/postings.csv?datasetVersionNumber=13",
+  "publisher_listed_license": "CC BY-SA 4.0",
+  "source_version": 13,
+  "archive_sha256": "f0cf1c6f4e2c61a3340bb0b688481817a88df0023e39997098ad3436de67dce1",
+  "seed": 17,
+  "rows_read": 123849,
+  "blank_descriptions": 7,
+  "malformed_rows": 0,
+  "duplicates": 16314,
+  "unique_descriptions": 107528,
+  "sample_size": 1000,
+  "sample_sha256": "7084ba019243e6835481cf0dbbd75ee4d6141b6d03f15e7f5a0107271041aa18",
+  "unique_companies": 811,
+  "sample_without_company_id": 19,
+  "within_current_input_limits": 960,
+  "purpose": "Inspection and future annotation; no training labels or split assigned.",
+  "text_policy": "Preserve decoded CSV text exactly; never truncate or rewrite JD content."
+}

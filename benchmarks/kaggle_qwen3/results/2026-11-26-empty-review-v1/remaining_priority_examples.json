@@ -1,0 +1,113 @@
+[
+  {
+    "case": "braze_business",
+    "line": 8,
+    "source": "Adaptable",
+    "expected": [
+      "unspecified",
+      "required"
+    ],
+    "actual": [
+      "preferred"
+    ],
+    "was_reviewed": true
+  },
+  {
+    "case": "braze_business",
+    "line": 9,
+    "source": "Precise and engaging communicator (written and verbal)",
+    "expected": [
+      "unspecified",
+      "required"
+    ],
+    "actual": [
+      "preferred"
+    ],
+    "was_reviewed": true
+  },
+  {
+    "case": "braze_business",
+    "line": 10,
+    "source": "Well organized and accountable",
+    "expected": [
+      "unspecified",
+      "required"
+    ],
+    "actual": [
+      "preferred"
+    ],
+    "was_reviewed": true
+  },
+  {
+    "case": "pge_data",
+    "line": 2,
+    "source": "Design, develop, and maintain scalable ETL/ELT data pipelines using Python, SQL, AWS, and Snowflake.",
+    "expected": [
+      "unspecified"
+    ],
+    "actual": [
+      "required"
+    ],
+    "was_reviewed": false
+  },
+  {
+    "case": "stripe_backend",
+    "line": 6,
+    "source": "Strong coding skills in any programming language (we understand new languages can be learned on the job, so our interview process is language-agnostic)",
+    "expected": [
+      "required"
+    ],
+    "actual": [
+      "unspecified"
+    ],
+    "was_reviewed": false
+  },
+  {
+    "case": "stripe_new_grad",
+    "line": 2,
+    "source": "A Bachelor’s or Master’s degree in computer science or a directly related field, obtained by summer 2027, or equivalent work experience; New grad candidates should have no more than 18 months of professional experience (excluding internship experience).",
+    "expected": [
+      "required"
+    ],
+    "actual": [
+      "unspecified"
+    ],
+    "was_reviewed": true
+  },
+  {
+    "case": "stripe_new_grad",
+    "line": 3,
+    "source": "Experience and familiarity with programming, either through side projects or classwork. We work mostly in Java, Ruby, JavaScript, Scala, and Go. We believe new programming languages can be learned if the fundamentals and general knowledge are present.",
+    "expected": [
+      "required"
+    ],
+    "actual": [
+      "unspecified"
+    ],
+    "was_reviewed": false
+  },
+  {
+    "case": "stripe_new_grad",
+    "line": 6,
+    "source": "Familiarity with navigating and managing work in large code bases.",
+    "expected": [
+      "preferred"
+    ],
+    "actual": [
+      "unspecified"
+    ],
+    "was_reviewed": true
+  },
+  {
+    "case": "contentful_success",
+    "line": 5,
+    "source": "Experience with content management systems, content strategy, or agency environments is a plus.",
+    "expected": [
+      "preferred"
+    ],
+    "actual": [
+      "unspecified"
+    ],
+    "was_reviewed": true
+  }
+]

@@ -1,0 +1,325 @@
+{
+  "version": "empty-result-review-validation-v1",
+  "selection": "Five deliberately selected complete postings across five companies excluded from the previous ten-posting development set. Candidate code and these selected checks frozen before model outputs. Not a random representative sample.",
+  "annotation_scope": "Selected critical facts, terms and unambiguous classifications; packed mixed-priority/category lines avoid blanket expectations. Not exhaustive or expert-reviewed gold.",
+  "license": "Publisher lists CC BY-SA 4.0; see benchmarks/jd_data/samples/ATTRIBUTION.md. Underlying posting rights not independently verified.",
+  "training_policy": "Reserve all complete texts and job IDs from future SFT.",
+  "cases": [
+    {
+      "id": "validation_3835671506",
+      "split": "heldout",
+      "title": "Mid-Level Project Electrical Engineer / Lighting Designer",
+      "company": "Reese Hackman",
+      "company_id": "3356549.0",
+      "job_id": "3835671506",
+      "source_url": "https://www.kaggle.com/datasets/arshkon/linkedin-job-postings",
+      "source_version": 13,
+      "source_csv_row": 460,
+      "sha256": "973339b1cc62562ecea076e02ec989780612815045fd3656701f5667437fd190",
+      "text": "Company DescriptionReese Hackman is an engineering and consulting firm specializing in the design of mechanical, electrical, plumbing, lighting, low voltage, and telecommunications systems to enhance architecture. Whether it’s creating a space to teach and learn, designing systems to improve the lives of seniors, or building a place for athletics or recreation, our goal is to “create environments for the benefit of people”.\nSince Reese Hackman was founded in 1995, our staff has shared a passion for the design of building systems for all facilities that create our daily living environments. It is our sensitivity to the needs of the occupant, which allows us to create environments for the benefit of people. Reese Hackman’s strongest asset is our commitment to this philosophy. Accordingly, we rely on nothing less than the highest quality professionals, whose integrity and commitment to their craft serves to enhance the attitude of excellence that Reese Hackman represents.\nRole DescriptionReese Hackman has an immediate opening for motivated, mid-level Project Electrical Engineers / Lighting Designers. While our offices are located in State College, PA and Denver, CO, we offer a work from anywhere policy.Responsibilities will consist of working directly with clients and other staff to bring projects from conceptual design through the successful completion of construction. Specific duties will include project electrical/lighting design and construction administration.\nWe are a small firm that works in commercial construction markets including higher education, senior living, sports and recreation, and K-12 education. Because of our focus on strategic growth, this position offers opportunity for growth and advancement.\nQualifications4+ years of experience in the design of electrical and lighting systems for commercial and institutional facilities.Bachelor’s or associate degree in Architectural Engineering, Electrical Engineering, or related field.Proficiency in Revit is desired.\nReese Hackman’s Benefits and PerksCompetitive SalariesGenerous Paid Time OffPaid HolidaysBonusesWellness Resources to Support a Healthy LifestyleFlex Time with Friday Afternoons OffEmployee and Family Social EventsHealth, Vision & Dental InsuranceMedical Flex-Spending AccountLong-Term Disability InsuranceMaternity and Paternity Leave401k Retirement Plan401k Company Matching ContributionFind out more about our Company Culture on our website at reesehackman.com. .Reese Hackman is an Equal Opportunity/Affirmative Action Employer. All qualified candidates will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, disability, veterans' status, or other characteristics protected by law.",
+      "annotation_status": "agent_authored_critical_checks_not_human_reviewed_gold",
+      "labels": [
+        {
+          "line": 1,
+          "kind": "context"
+        },
+        {
+          "line": 2,
+          "kind": "context"
+        },
+        {
+          "line": 3,
+          "kind": "requirement",
+          "facts": [
+            "working directly with clients",
+            "conceptual design",
+            "successful completion of construction",
+            "electrical/lighting design",
+            "construction administration"
+          ],
+          "terms": []
+        },
+        {
+          "line": 4,
+          "kind": "context"
+        },
+        {
+          "line": 5,
+          "kind": "requirement",
+          "facts": [
+            "4+ years",
+            "Bachelor’s or associate degree",
+            "Revit is desired"
+          ],
+          "terms": [
+            "Revit"
+          ]
+        },
+        {
+          "line": 6,
+          "kind": "context"
+        }
+      ]
+    },
+    {
+      "id": "validation_3886880758",
+      "split": "heldout",
+      "title": "Sr. .Net Developer",
+      "company": "Centraprise",
+      "company_id": "13345578.0",
+      "job_id": "3886880758",
+      "source_url": "https://www.kaggle.com/datasets/arshkon/linkedin-job-postings",
+      "source_version": 13,
+      "source_csv_row": 10202,
+      "sha256": "6223ee323470af726b1322194ff12a157d5302f0a52ab2d273b237c3a5b609aa",
+      "text": "Role: .Net DeveloperLocation: Delaware/Atlanta/ Plano/ PenningtonDuration: Full Time Only\nJob Description:Should have experience in .Net Core, Angular JS, SQL, Knowledge on Agile processes.OpenShift container deployment understanding.Responsible for developing and delivering complex software requirements to accomplish business goals.Ensures that software is developed to meet functional, non-functional, and compliance requirements.Codes solutions, unit tests, and ensures the solution can be integrated successfully into the overall application/system with clear, robust and well-tested interfaces.",
+      "annotation_status": "agent_authored_critical_checks_not_human_reviewed_gold",
+      "labels": [
+        {
+          "line": 2,
+          "kind": "requirement",
+          "facts": [
+            "functional, non-functional, and compliance requirements",
+            "unit tests",
+            "robust and well-tested interfaces"
+          ],
+          "terms": [
+            ".Net Core",
+            "Angular JS",
+            "SQL",
+            "Agile",
+            "OpenShift"
+          ],
+          "verifiability": [
+            "potentially_verifiable"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "validation_3886899343",
+      "split": "heldout",
+      "title": "Senior SQL Developer",
+      "company": "Request Technology, LLC",
+      "company_id": "65296.0",
+      "job_id": "3886899343",
+      "source_url": "https://www.kaggle.com/datasets/arshkon/linkedin-job-postings",
+      "source_version": 13,
+      "source_csv_row": 10592,
+      "sha256": "06aebd3a6172078fdcc67182b01c02b6260e20f22151e8375c2d1600229c890b",
+      "text": "Senior SQL DeveloperSalary: Starting at $120k + bonusLocation: Tampa, FLOn-site: 5 days/week*We are unable to provide sponsorship for this role*\nQualificationsdegreeyears’ experience in database development & architecture experienceyears’ experience with SSIS projectsin developing a semantic data layer for easy access of business users.creating logical models and translating into physical database structure. Both existing and proposed.knowledge and experience with T-SQL, SSIS, SSAS on SQL server, OLAP/PLTP, RDBMS design, dimensional modeling, SQL server, ETL and BI tools.experience in business intelligence and data warehousing principles, approaches, technologies, and architectures.with one or more data visualization tools. (Tableau, etc.) Experience with Cloud platforms and databases (Azure, AWS)skills in PowerShellskills in Python\nResponsibilities• Support the processes to identify, capture and store data in data warehouse structure. • Collaborate with business and technology stakeholders. • Design, Maintain, and Enhance Data Models to support business initiatives. • Design and develop integration/connections to various external and internal data sources.  • Design and implement ETL procedures from both internal and outside sources while ensuring data quality.",
+      "annotation_status": "agent_authored_critical_checks_not_human_reviewed_gold",
+      "labels": [
+        {
+          "line": 1,
+          "kind": "requirement",
+          "facts": [
+            "unable to provide sponsorship"
+          ],
+          "terms": []
+        },
+        {
+          "line": 2,
+          "kind": "requirement",
+          "facts": [
+            "semantic data layer",
+            "logical models",
+            "physical database structure"
+          ],
+          "terms": [
+            "T-SQL",
+            "SSIS",
+            "SSAS",
+            "SQL server",
+            "OLAP",
+            "PLTP",
+            "RDBMS",
+            "ETL",
+            "BI",
+            "Tableau",
+            "Azure",
+            "AWS",
+            "PowerShell",
+            "Python"
+          ]
+        },
+        {
+          "line": 3,
+          "kind": "requirement",
+          "facts": [
+            "identify, capture and store data",
+            "external and internal data sources",
+            "both internal and outside sources",
+            "ensuring data quality"
+          ],
+          "terms": [
+            "Data Models",
+            "ETL"
+          ],
+          "priorities": [
+            "unspecified"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "validation_3905868818",
+      "split": "heldout",
+      "title": "Outside Sales Representative",
+      "company": "Hanes Geo Components",
+      "company_id": "285904.0",
+      "job_id": "3905868818",
+      "source_url": "https://www.kaggle.com/datasets/arshkon/linkedin-job-postings",
+      "source_version": 13,
+      "source_csv_row": 116428,
+      "sha256": "0707d3421355b2c5f92d329fd8e3ebbe321da985708da5d31771c7eadc550b47",
+      "text": "Hanes Geo Components (HGC) is seeking an Outside Sales Representative to drive our Colorado and Wyoming territory. HGC is a national supplier of geotextiles, erosion control and stormwater products, and construction site/soil stabilization materials. Products are sold to both distributors and contractors.\nThe Outside Sales role is fast-paced, and it involves building and maintaining current relationships, seeking new business opportunities, and closing sales. Base salary with a quarterly commission.The ideal candidate should be self-motivated, have excellent communication skills, a passion for sales, and the ability to develop strong customer relationships.\nQualified applicants must have proven sales and leadership experience, preferably in the construction industry.\nTo learn more about Hanes Geo Components, please visit www.hanesgeo.com.\nHanes Companies is a people-first organization that provides a complete benefits package for our employees and their families. Benefits include health/dental/vision insurance, retirement savings with company match, discount stock plan, paid time off, paid holidays, employee assistance program, gym reimbursement, education reimbursement, and many more!\nWe work to foster a culture of inclusion, diversity, and equity in which everyone is respected, and valued and has an equal opportunity to contribute, thrive, and advance. We are focused on maintaining a workforce that represents the many customers we serve and the communities in which we operate.\nEqual Employment Opportunity/Affirmative Action/Veteran/Disability Employer",
+      "annotation_status": "agent_authored_critical_checks_not_human_reviewed_gold",
+      "labels": [
+        {
+          "line": 2,
+          "kind": "requirement",
+          "facts": [
+            "building and maintaining current relationships",
+            "seeking new business opportunities",
+            "closing sales",
+            "excellent communication skills"
+          ],
+          "terms": []
+        },
+        {
+          "line": 3,
+          "kind": "requirement",
+          "facts": [
+            "must have proven sales and leadership experience",
+            "preferably in the construction industry"
+          ],
+          "terms": []
+        },
+        {
+          "line": 4,
+          "kind": "context"
+        },
+        {
+          "line": 5,
+          "kind": "context"
+        },
+        {
+          "line": 6,
+          "kind": "context"
+        },
+        {
+          "line": 7,
+          "kind": "context"
+        }
+      ]
+    },
+    {
+      "id": "validation_3891273788",
+      "split": "heldout",
+      "title": "Housekeeping Room Inspector",
+      "company": "Accor - North & Central America",
+      "company_id": "80516368.0",
+      "job_id": "3891273788",
+      "source_url": "https://www.kaggle.com/datasets/arshkon/linkedin-job-postings",
+      "source_version": 13,
+      "source_csv_row": 27431,
+      "sha256": "d8b533377506f0ae3acfc0c658afbbef86caed602592cce8289e4d35d2f2d472",
+      "text": "Company Description\n\nSituated atop the scenic bluffs overlooking Santa Monica Beach, Fairmont Miramar Hotel & Bungalows is just a stone's throw away from some of Southern California’s best attractions including Santa Monica Pier and its historic carousel as well as Third Street Promenade -- famous for its fine restaurants, live entertainment, movie theatres, shopping, local artists' scene and a weekly farmer’s market.\n\nWhat Is In It For You\n\nEmployee benefit card offering discounted rates in Accor worldwide for you and your familyLearning programs through our Academies designed to sharpen your skillsAbility to make a difference through our Corporate Social Responsibility activities, like Planet 21Career development opportunities with national and international promotion opportunities. The sky is your limitPay Rate Range: $25.23-$31.54 USD Gross hourly\n\nJob Description\n\nReporting to the Director of Housekeeping, responsibilities and essential job functions include but are not limited to the following:\n\nInspect all rooms assigned to Room Attendants on a daily basis to ensure that standards and productivity levels are being met and maintained.Notify Room Attendant(s) of any deficiencies found in the room and note on the attendant’s board. Ensure the Room Attendant returns to the room to correct the deficiency, when applicable. Re-inspect the corrected room.Ensure overall guest satisfaction.\n\nQualifications\n\nMust have minimum one year of customer service experienceMust have friendly, helpful, engaging manner\n\nAdditional Information\n\nAll your information will be kept confidential according to EEO guidelines.\n\nOur Commitment To Diversity & Inclusion\n\nWe are an inclusive company and our ambition is to attract, recruit and promote diverse talent.\n\nWhy work for Accor?\n\nWe are far more than a worldwide leader. We welcome you as you are, and you can find a job and brand that matches your personality. We support you to grow and learn every day, making sure that work brings purpose to your life, so that during your journey with us, you can continue to explore Accor’s limitless possibilities.\n\nBy joining Accor, every chapter of your story is yours to write and together we can imagine tomorrow's hospitality. Discover the life that awaits you at Accor, visit https://careers.accor.com/\n\nDo what you love, care for the world, dare to challenge the status quo! #BELIMITLESS\n\n743999979943463\n\n",
+      "annotation_status": "agent_authored_critical_checks_not_human_reviewed_gold",
+      "labels": [
+        {
+          "line": 1,
+          "kind": "context"
+        },
+        {
+          "line": 3,
+          "kind": "context"
+        },
+        {
+          "line": 5,
+          "kind": "context"
+        },
+        {
+          "line": 7,
+          "kind": "context"
+        },
+        {
+          "line": 9,
+          "kind": "context"
+        },
+        {
+          "line": 11,
+          "kind": "context"
+        },
+        {
+          "line": 13,
+          "kind": "requirement",
+          "facts": [
+            "Inspect all rooms",
+            "Notify Room Attendant(s) of any deficiencies",
+            "returns to the room to correct the deficiency",
+            "Re-inspect the corrected room",
+            "overall guest satisfaction"
+          ],
+          "terms": []
+        },
+        {
+          "line": 15,
+          "kind": "context"
+        },
+        {
+          "line": 17,
+          "kind": "requirement",
+          "facts": [
+            "minimum one year of customer service experience",
+            "friendly, helpful, engaging manner"
+          ],
+          "terms": [],
+          "priorities": [
+            "required"
+          ],
+          "verifiability": [
+            "not_reliably_verifiable"
+          ]
+        },
+        {
+          "line": 19,
+          "kind": "context"
+        },
+        {
+          "line": 21,
+          "kind": "context"
+        },
+        {
+          "line": 23,
+          "kind": "context"
+        },
+        {
+          "line": 25,
+          "kind": "context"
+        },
+        {
+          "line": 27,
+          "kind": "context"
+        },
+        {
+          "line": 29,
+          "kind": "context"
+        },
+        {
+          "line": 31,
+          "kind": "context"
+        },
+        {
+          "line": 33,
+          "kind": "context"
+        },
+        {
+          "line": 35,
+          "kind": "context"
+        }
+      ]
+    }
+  ]
+}

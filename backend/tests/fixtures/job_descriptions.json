@@ -1,0 +1,50 @@
+[
+  {"role":"backend", "requirements":[
+    {"text":"Must build REST APIs in Java.","category":"technical","priority":"required","verifiability":"potentially_verifiable","technical_terms":["REST APIs","Java"]},
+    {"text":"PostgreSQL experience is preferred.","category":"technical","priority":"preferred","verifiability":"potentially_verifiable","technical_terms":["PostgreSQL"]},
+    {"text":"Must have 3 years of professional employment.","category":"experience","priority":"required","verifiability":"not_reliably_verifiable","technical_terms":[]},
+    {"text":"Excellent communication skills.","category":"soft_skill","priority":"unspecified","verifiability":"not_reliably_verifiable","technical_terms":[]}
+  ]},
+  {"role":"frontend", "requirements":[
+    {"text":"Must implement accessible interfaces using React.","category":"technical","priority":"required","verifiability":"potentially_verifiable","technical_terms":["React"]},
+    {"text":"TypeScript experience is preferred.","category":"technical","priority":"preferred","verifiability":"potentially_verifiable","technical_terms":["TypeScript"]},
+    {"text":"A bachelor's degree is required.","category":"education","priority":"required","verifiability":"not_reliably_verifiable","technical_terms":[]},
+    {"text":"Collaborative mindset.","category":"soft_skill","priority":"unspecified","verifiability":"not_reliably_verifiable","technical_terms":[]}
+  ]},
+  {"role":"machine_learning", "requirements":[
+    {"text":"Must train neural networks using PyTorch.","category":"technical","priority":"required","verifiability":"potentially_verifiable","technical_terms":["PyTorch"]},
+    {"text":"MLflow experience is preferred.","category":"technical","priority":"preferred","verifiability":"potentially_verifiable","technical_terms":["MLflow"]},
+    {"text":"Must have 2 years of paid research employment.","category":"experience","priority":"required","verifiability":"not_reliably_verifiable","technical_terms":[]},
+    {"text":"Strong presentation skills.","category":"soft_skill","priority":"unspecified","verifiability":"not_reliably_verifiable","technical_terms":[]}
+  ]},
+  {"role":"devops", "requirements":[
+    {"text":"Must manage infrastructure using Terraform.","category":"technical","priority":"required","verifiability":"potentially_verifiable","technical_terms":["Terraform"]},
+    {"text":"Kubernetes experience is preferred.","category":"technical","priority":"preferred","verifiability":"potentially_verifiable","technical_terms":["Kubernetes"]},
+    {"text":"AWS certification is required.","category":"certification","priority":"required","verifiability":"not_reliably_verifiable","technical_terms":["AWS"]},
+    {"text":"Calm interpersonal communication.","category":"soft_skill","priority":"unspecified","verifiability":"not_reliably_verifiable","technical_terms":[]}
+  ]},
+  {"role":"mobile", "requirements":[
+    {"text":"Must build Android applications using Kotlin.","category":"technical","priority":"required","verifiability":"potentially_verifiable","technical_terms":["Android","Kotlin"]},
+    {"text":"Swift experience is preferred.","category":"technical","priority":"preferred","verifiability":"potentially_verifiable","technical_terms":["Swift"]},
+    {"text":"Must have 3 years of professional mobile employment.","category":"experience","priority":"required","verifiability":"not_reliably_verifiable","technical_terms":[]},
+    {"text":"Excellent teamwork skills.","category":"soft_skill","priority":"unspecified","verifiability":"not_reliably_verifiable","technical_terms":[]}
+  ]},
+  {"role":"data_engineering", "requirements":[
+    {"text":"Must build data pipelines using Apache Spark.","category":"technical","priority":"required","verifiability":"potentially_verifiable","technical_terms":["Apache Spark"]},
+    {"text":"Airflow experience is preferred.","category":"technical","priority":"preferred","verifiability":"potentially_verifiable","technical_terms":["Airflow"]},
+    {"text":"A master's degree is required.","category":"education","priority":"required","verifiability":"not_reliably_verifiable","technical_terms":[]},
+    {"text":"Strong stakeholder communication.","category":"soft_skill","priority":"unspecified","verifiability":"not_reliably_verifiable","technical_terms":[]}
+  ]},
+  {"role":"product_management", "requirements":[
+    {"text":"Must write product requirements documents.","category":"responsibility","priority":"required","verifiability":"potentially_verifiable","technical_terms":[]},
+    {"text":"SQL experience is preferred.","category":"technical","priority":"preferred","verifiability":"potentially_verifiable","technical_terms":["SQL"]},
+    {"text":"Must have 4 years of product management employment.","category":"experience","priority":"required","verifiability":"not_reliably_verifiable","technical_terms":[]},
+    {"text":"Excellent negotiation skills.","category":"soft_skill","priority":"unspecified","verifiability":"not_reliably_verifiable","technical_terms":[]}
+  ]},
+  {"role":"nontechnical", "requirements":[
+    {"text":"Must write customer support guides.","category":"responsibility","priority":"required","verifiability":"potentially_verifiable","technical_terms":[]},
+    {"text":"Zendesk experience is preferred.","category":"technical","priority":"preferred","verifiability":"potentially_verifiable","technical_terms":["Zendesk"]},
+    {"text":"A high school diploma is required.","category":"education","priority":"required","verifiability":"not_reliably_verifiable","technical_terms":[]},
+    {"text":"Patient interpersonal manner.","category":"soft_skill","priority":"unspecified","verifiability":"not_reliably_verifiable","technical_terms":[]}
+  ]}
+]

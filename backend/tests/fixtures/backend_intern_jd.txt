@@ -1,0 +1,37 @@
+Role Overview
+
+We are looking for a Backend Engineering Intern to work with the engineering team on developing and maintaining scalable backend systems and services. The candidate will contribute to building APIs, handling data, and improving the performance and reliability of backend applications.
+
+Roles & Responsibilities
+
+Design, develop, and maintain backend services and applications.
+
+Build and integrate RESTful APIs and backend functionalities.
+
+Work with databases to manage, retrieve, and process data efficiently.
+
+Write clean, maintainable, and efficient code.
+
+Debug and troubleshoot backend issues.
+
+Collaborate with frontend engineers and other stakeholders.
+
+Participate in code reviews and contribute to engineering best practices.
+
+Required Skills
+
+Proficiency in at least one backend programming language (Java, Python, C++, Go, or similar).
+
+Understanding of data structures and algorithms.
+
+Familiarity with databases (SQL/NoSQL).
+
+Understanding of REST APIs, HTTP, and backend architecture.
+
+Knowledge of object-oriented programming and software engineering fundamentals.
+
+Familiarity with Git and version control.
+
+Strong problem-solving and analytical abilities.
+
+Location: Bangalore (Work from Office)

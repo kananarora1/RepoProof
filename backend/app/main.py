@@ -7,12 +7,14 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 from app.api.indexes import router as indexing_router
+from app.api.requirements import router as requirements_router
 from app.api.snapshots import router
 from app.core.config import Settings
 from app.core.errors import IngestionError
 from app.core.http import RequestSizeLimit
 from app.db.session import create_session_factory
 from app.services.embeddings.provider import MiniLMEmbedder
+from app.services.requirements.provider import OllamaProvider
 
 logger = logging.getLogger("repoproof.requests")
 logger.setLevel(logging.INFO)
@@ -35,11 +37,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.settings = settings
     app.state.session_factory = factory
     app.state.github_transport = None
+    app.state.requirement_provider = OllamaProvider(settings)
     app.state.embedder = MiniLMEmbedder(
         settings.embedding_model_dir, settings.embedding_threads, settings.embedding_batch_size
     )
     app.include_router(router)
     app.include_router(indexing_router)
+    app.include_router(requirements_router)
     app.add_middleware(RequestSizeLimit)
 
     @app.middleware("http")

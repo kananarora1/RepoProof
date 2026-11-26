@@ -131,7 +131,9 @@ Settings use environment variables with validated upper and lower bounds:
 - `EXCLUDED_DIRECTORIES` and `EXCLUDED_GLOBS`: JSON arrays when set through environment variables.
 
 The incoming JSON body is capped before parsing, including chunked requests.
-Phase 2 raises the cap from 2,048 to 8,192 bytes to accommodate bounded search queries.
+Phase 2 raised the cap from 2,048 to 8,192 bytes for bounded search queries.
+Phase 3 raises the current cap to 131,072 bytes for JSON-escaped JD text; endpoint
+schemas apply their own tighter field limits before any provider call.
 The ingestion request's only field is `repository_url`; other fields are rejected.
 No submitted URL becomes a configurable HTTP host. Compressed GitHub responses are
 rejected, and the client requests identity encoding.

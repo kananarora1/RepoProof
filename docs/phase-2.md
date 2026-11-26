@@ -157,7 +157,9 @@ Additional environment settings:
 - `CHUNK_MAX_CHARS`: 3,000; `CHUNK_MAX_TOKENS`: 256, including special tokens.
 - `MAX_INDEX_CHUNKS`: 5,000; `MAX_INDEX_SECONDS`: 120, checked cooperatively.
 
-HTTP JSON bodies are bounded to 8,192 bytes before parsing, including chunked uploads.
+Phase 2 originally bounded HTTP JSON bodies to 8,192 bytes before parsing, including
+chunked uploads. The current Phase 3 cap is 131,072 bytes to accommodate JD input;
+search query and result-count limits remain unchanged.
 Changing vector dimensions requires a deliberate schema/provider change, rather
 than silently mixing incompatible vectors.
 

@@ -162,3 +162,61 @@ class CodeChunk(Base):
     lexical_vector: Mapped[str] = mapped_column(
         TSVECTOR, Computed("to_tsvector('simple'::regconfig, lexical_text)", persisted=True)
     )
+
+
+class RequirementExtraction(Base):
+    __tablename__ = "requirement_extractions"
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('completed', 'completed_with_limitations', 'failed')",
+            name="ck_extraction_status",
+        ),
+        CheckConstraint(
+            "(status = 'failed') = (error_code IS NOT NULL)", name="ck_extraction_error"
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    job_description: Mapped[str] = mapped_column(Text)
+    jd_hash: Mapped[str] = mapped_column(String(64))
+    status: Mapped[str] = mapped_column(String(32))
+    configuration: Mapped[dict] = mapped_column(JSONB)
+    model_metadata: Mapped[dict] = mapped_column(JSONB)
+    coverage_metadata: Mapped[dict] = mapped_column(JSONB)
+    ignored: Mapped[list] = mapped_column(JSONB)
+    warnings: Mapped[list] = mapped_column(JSONB)
+    error_code: Mapped[str | None] = mapped_column(String(64))
+    error_message: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class JobRequirement(Base):
+    __tablename__ = "requirements"
+    __table_args__ = (
+        UniqueConstraint("extraction_id", "position", name="uq_requirement_position"),
+        CheckConstraint("position >= 1 AND length(text) > 0", name="ck_requirement_text_position"),
+        CheckConstraint(
+            "category IN ('technical','responsibility','experience','education',"
+            "'certification','soft_skill','other')",
+            name="ck_requirement_category",
+        ),
+        CheckConstraint(
+            "priority IN ('required','preferred','unspecified')", name="ck_requirement_priority"
+        ),
+        CheckConstraint(
+            "verifiability IN ('potentially_verifiable','not_reliably_verifiable','uncertain')",
+            name="ck_requirement_verifiability",
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    extraction_id: Mapped[UUID] = mapped_column(
+        ForeignKey("requirement_extractions.id", ondelete="CASCADE")
+    )
+    position: Mapped[int] = mapped_column(Integer)
+    text: Mapped[str] = mapped_column(Text)
+    category: Mapped[str] = mapped_column(String(24))
+    priority: Mapped[str] = mapped_column(String(16))
+    verifiability: Mapped[str] = mapped_column(String(32))
+    technical_concepts: Mapped[list] = mapped_column(JSONB)
+    sources: Mapped[list] = mapped_column(JSONB)

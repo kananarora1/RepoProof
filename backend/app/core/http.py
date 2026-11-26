@@ -1,10 +1,12 @@
 from starlette.responses import JSONResponse
 
+MAX_REQUEST_BYTES = 131072
+
 
 class RequestSizeLimit:
     """Bound the JSON body before FastAPI parses it, including chunked uploads."""
 
-    def __init__(self, app, max_bytes: int = 8192):
+    def __init__(self, app, max_bytes: int = MAX_REQUEST_BYTES):
         self.app = app
         self.max_bytes = max_bytes
 

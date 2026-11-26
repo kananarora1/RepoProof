@@ -29,6 +29,10 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg://repoproof:${POSTGRES_PASSWORD:-repoproof}@db:5432/repoproof
       GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5-coder:7b}
+      OLLAMA_TIMEOUT_SECONDS: ${OLLAMA_TIMEOUT_SECONDS:-600}
+      OLLAMA_CONTEXT_TOKENS: ${OLLAMA_CONTEXT_TOKENS:-32768}
     ports:
       - "127.0.0.1:8000:8000"
     volumes:

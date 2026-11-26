@@ -1,0 +1,49 @@
+Job Description
+Pocket FM is hiring a Software Engineer to launch applications, build platforms for the software development lifecycle with Python and MySQL, and bring AI into the CI/CD pipeline.
+
+About Pocket FM
+Pocket FM is an audio storytelling platform founded in 2018. It describes itself as an "AI-powered entertainment company with a deeply human-first philosophy" and publishes serialised stories in several languages, with free listening and paid premium episodes. It cites 250+ million listeners, 300,000+ creators and 140+ billion minutes streamed a year (company figures). Its engineering teams build the backend services, data systems and AI tools behind the app.
+
+About the role
+You will take applications from build to launch, create the internal platforms that help engineers plan, build, test and release software, and use AI to make the CI/CD pipeline faster and more reliable. You will also learn how AI skills work (reusable instructions and tools given to an AI agent) and tune them for quality, speed and cost.
+
+What you will do
+Launch applications
+
+Take features and applications from build to release: write tests, prepare releases, deploy and roll out safely.
+Monitor applications after launch, debug production issues and fix them quickly.
+Work with product, design and data teams to meet launch requirements.
+Build platforms for the software development lifecycle (Python + MySQL)
+
+Build and maintain internal platforms, APIs and tools in Python that help engineering teams plan, build, test and release software.
+Design MySQL schemas and write efficient queries to store and report on builds, releases, test results and team activity.
+Write clean, modular, tested code, and take part in code reviews and documentation.
+Use AI in CI/CD
+
+Add AI to the pipeline, for example automated code review comments, test generation, build-failure explanations and release notes.
+Keep pipelines reliable and fast, and measure whether the AI step saves engineering time.
+Add checks so AI output is verified before it affects a build or deployment.
+Understand and optimise AI skills
+
+Learn how an AI agent picks a skill, loads its instructions and tools, and uses them to finish a task.
+Write and refine prompts, tool instructions and context so skills give correct, consistent results.
+Create test cases to measure skill quality, and compare approaches on accuracy, speed and token cost.
+Debug failures such as wrong tool use, missing context or runaway token usage, and improve based on results.
+What we are looking for
+
+Hands-on Python experience from projects, internships or coursework, including building APIs and writing tests.
+Working knowledge of MySQL: schema design, joins, indexes and query optimisation.
+Strong computer science fundamentals: data structures and algorithms, OOP, operating systems and networking.
+Familiarity with REST API development and Git.
+Basic understanding of CI/CD: how code is built, tested and deployed automatically.
+Interest in AI and LLMs, with some experience using LLM APIs or AI coding tools, and a willingness to learn how prompts, context and tool instructions affect results.
+Strong problem-solving skills, ownership, clear communication and a willingness to learn in a fast-paced setting.
+Good to have
+
+Docker or other container experience.
+Exposure to AWS, GCP or Azure.
+Familiarity with monitoring, logging or observability tools.
+Experience building with LLM APIs, AI coding agents or retrieval (RAG) pipelines.
+Open-source contributions or personal backend projects.
+Tools you may work with
+Python, MySQL, FastAPI or Flask, Git, GitHub Actions or Jenkins, Docker, AWS or GCP, and LLM APIs such as OpenAI and Anthropic.

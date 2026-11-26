@@ -1,4 +1,5 @@
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -44,9 +45,30 @@ class Settings(BaseSettings):
     chunk_max_tokens: int = Field(default=256, ge=2, le=256)
     max_index_chunks: int = Field(default=5000, ge=1, le=20_000)
     max_index_seconds: float = Field(default=120, gt=0, le=300)
+    ollama_base_url: str = "http://127.0.0.1:11434"
+    ollama_model: str = Field(default="qwen2.5-coder:7b", min_length=1, max_length=200)
+    ollama_timeout_seconds: float = Field(default=600, gt=0, le=600)
+    ollama_context_tokens: int = Field(default=32768, ge=4096, le=32768)
+    ollama_output_tokens: int = Field(default=4096, ge=128, le=8192)
+    ollama_max_response_bytes: int = Field(default=262144, ge=1024, le=1_048_576)
 
     @model_validator(mode="after")
-    def validate_chunk_overlap(self):
+    def validate_configuration(self):
         if self.chunk_overlap_lines >= self.chunk_max_lines:
             raise ValueError("CHUNK_OVERLAP_LINES must be smaller than CHUNK_MAX_LINES")
+        url = urlsplit(self.ollama_base_url)
+        if url.port is not None and not 1 <= url.port <= 65535:
+            raise ValueError("OLLAMA_BASE_URL has an invalid port")
+        if (
+            url.scheme not in {"http", "https"}
+            or url.hostname not in {"localhost", "127.0.0.1", "::1", "host.docker.internal"}
+            or url.username is not None
+            or url.password is not None
+            or url.query
+            or url.fragment
+            or url.path not in {"", "/"}
+        ):
+            raise ValueError("OLLAMA_BASE_URL must be a local Ollama endpoint")
+        if self.ollama_output_tokens + 2048 >= self.ollama_context_tokens:
+            raise ValueError("Ollama context must leave room for the prompt and output")
         return self

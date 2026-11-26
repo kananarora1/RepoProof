@@ -138,7 +138,7 @@ def test_invalid_requests_unknown_snapshots_and_bounded_bodies(api):
         response = client.post("/api/v1/repository-snapshots", json=payload)
         assert response.status_code == 422
         assert "localhost" not in response.text
-    oversized = client.post("/api/v1/repository-snapshots", content=b"x" * 8193)
+    oversized = client.post("/api/v1/repository-snapshots", content=b"x" * 131073)
     assert oversized.status_code == 413
     assert "X-Request-ID" in oversized.headers
 

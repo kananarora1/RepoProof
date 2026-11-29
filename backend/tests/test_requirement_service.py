@@ -32,7 +32,7 @@ def test_service_preserves_input_and_uses_versioned_prompt_without_repository_da
     assert result.status == "completed"
     assert result.job_description == "Python"
     assert result.requirements[0].technical_concepts == ["python"]
-    assert result.configuration["prompt_version"] == "jd-requirements-v4"
+    assert result.configuration["prompt_version"] == "jd-requirements-v2"
     assert len(result.configuration["prompt_hash"]) == 64
     assert json.loads(provider.calls[0][1]) == {"source_lines": [{"line": 1, "text": "Python"}]}
 

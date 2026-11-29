@@ -33,7 +33,7 @@ def test_migration_round_trip_and_model_consistency(postgres):
     with engine.connect() as connection:
         assert (
             connection.scalar(text("SELECT version_num FROM alembic_version"))
-            == "0003_requirements"
+            == "0005_condition_evidence"
         )
 
 

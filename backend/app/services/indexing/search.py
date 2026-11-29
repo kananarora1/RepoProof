@@ -1,8 +1,5 @@
-import hashlib
 import math
-import re
 from dataclasses import asdict, dataclass
-from urllib.parse import quote
 from uuid import UUID
 
 from sqlalchemy import func, select
@@ -13,9 +10,9 @@ from app.db.indexes import get_index
 from app.db.models import CodeChunk, IndexFile, Repository, RepositoryFile, RepositorySnapshot
 from app.schemas.indexing import IndexCoverage, SearchHit, SearchRequest, SearchResponse
 from app.services.embeddings.provider import Embedder, EmbeddingError, validate_vectors
+from app.services.indexing.citations import source_url, verify_chunk
 from app.services.indexing.lexical import lexical_query
 from app.services.indexing.service import runtime_versions
-from app.services.ingestion.content import is_safe_path, source_lines
 
 
 @dataclass
@@ -156,34 +153,7 @@ def search_index(
         if cosine_distance is None or not math.isfinite(cosine_distance):
             raise integrity_error
         file = session.get(RepositoryFile, file_id)
-        if file is None:
-            raise integrity_error
-        data = file.content_text.encode() if file.content_text is not None else None
-        if (
-            file.snapshot_id != index.source_snapshot_id
-            or file.status != "accepted"
-            or data is None
-            or not is_safe_path(file.path)
-            or not re.fullmatch(r"[0-9a-f]{40}", snapshot.commit_sha)
-            or len(data) != file.size_bytes
-            or hashlib.sha256(data).hexdigest() != file.content_hash
-            or hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest() != file.blob_sha
-        ):
-            raise integrity_error
-        try:
-            expected = source_lines(file.content_text, chunk.start_line, chunk.end_line)
-        except ValueError:
-            raise integrity_error from None
-        if (
-            expected != chunk.content
-            or hashlib.sha256(chunk.content.encode()).hexdigest() != chunk.content_hash
-        ):
-            raise integrity_error
-        fragment = f"L{chunk.start_line}-L{chunk.end_line}"
-        source_url = (
-            f"{repository.canonical_url}/blob/{snapshot.commit_sha}/"
-            f"{quote(file.path, safe='/')}#{fragment}"
-        )
+        verify_chunk(file, chunk, index.source_snapshot_id, snapshot.commit_sha)
         response.hits.append(
             SearchHit(
                 chunk_id=chunk.id,
@@ -193,7 +163,13 @@ def search_index(
                 content=chunk.content,
                 content_hash=chunk.content_hash,
                 commit_sha=snapshot.commit_sha,
-                source_url=source_url,
+                source_url=source_url(
+                    repository.canonical_url,
+                    snapshot.commit_sha,
+                    file.path,
+                    chunk.start_line,
+                    chunk.end_line,
+                ),
                 fusion_score=item.score,
                 lexical_rank=item.lexical_rank,
                 semantic_rank=item.semantic_rank,

@@ -47,6 +47,8 @@ class Settings(BaseSettings):
     max_index_seconds: float = Field(default=120, gt=0, le=300)
     matching_min_similarity: float = Field(default=0.15, ge=0, le=1)
     max_matching_seconds: float = Field(default=90, gt=0, le=300)
+    assessment_timeout_seconds: float = Field(default=600, gt=0, le=600)
+    assessment_max_source_chars: int = Field(default=12000, ge=1000, le=20000)
     ollama_base_url: str = "http://127.0.0.1:11434"
     ollama_model: str = Field(default="qwen2.5-coder:7b", min_length=1, max_length=200)
     ollama_timeout_seconds: float = Field(default=600, gt=0, le=600)

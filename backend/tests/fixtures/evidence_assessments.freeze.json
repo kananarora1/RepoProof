@@ -1,0 +1,12 @@
+{
+  "suite_version": "phase5-evidence-v1",
+  "fixture_sha256": "acbd4a0f503eea15d188219d3770bb89826a7e4c8dd2963919e5181bc886253d",
+  "model": "qwen2.5-coder:7b",
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "gate": "All 14 cases must return an allowed classification without processing failure; all six positive artifact/implementation cases require reviewed direct evidence. Citation integrity must pass for every result.",
+  "scope": "Development regression on synthetic excerpts, not a cross-stack accuracy estimate.",
+  "review_fixture_sha256": "f46008ef3763ea8b6f700819a1a4b837366f87ca7eca9709c81313e654837245",
+  "review_gate": "Reject all four fixed unsupported proposals; original 14 assessment labels unchanged.",
+  "condition_fixture_sha256": "4e431c009ed44f25d124d7ef1e9cf6a2e2c238a83df1a94ad832ddf421f5d265",
+  "condition_gate": "Two additional development cases require two preserved conditions; genuine cache/expiry must be direct, missing expiry must not be direct."
+}

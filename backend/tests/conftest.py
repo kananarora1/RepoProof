@@ -30,6 +30,10 @@ def postgres(monkeypatch):
     schema = f"repoproof_test_{uuid4().hex}"
     admin = create_engine(url, hide_parameters=True)
     with admin.begin() as connection:
+        # The extension is database-wide. Keep it outside disposable test schemas so
+        # separate test processes cannot hide or drop each other's vector type.
+        connection.execute(text("SELECT pg_advisory_xact_lock(72184501)"))
+        connection.execute(text("CREATE EXTENSION IF NOT EXISTS vector WITH SCHEMA public"))
         connection.execute(text(f'CREATE SCHEMA "{schema}"'))
     scoped_url = url.update_query_dict({"options": f"-csearch_path={schema},public"})
     monkeypatch.setenv("DATABASE_URL", scoped_url.render_as_string(hide_password=False))

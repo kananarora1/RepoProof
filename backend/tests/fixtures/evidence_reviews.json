@@ -1,0 +1,92 @@
+{
+  "version": "phase5-review-v1",
+  "source": "Development regressions added after inspecting baseline explanation overclaims. All reviews must abstain.",
+  "cases": [
+    {
+      "id": "dependency_absence",
+      "requirement": "Expose an HTTP GET /health endpoint that returns status ok.",
+      "files": {
+        "src/HealthController.java": "@RestController\nclass HealthController {\n    @GetMapping(\"/health\")\n    public Map<String, String> health() { return Map.of(\"status\", \"ok\"); }\n}\n"
+      },
+      "proposal": {
+        "classification": "direct_evidence",
+        "basis": "implementation",
+        "explanation": "The endpoint is self-contained with no external dependencies.",
+        "citations": [
+          {
+            "candidate_id": 1,
+            "start_line": 3,
+            "end_line": 4
+          }
+        ],
+        "limitations": []
+      }
+    },
+    {
+      "id": "uncited_behavior",
+      "requirement": "Log requests to GET /health and return status ok.",
+      "files": {
+        "api/health.js": "app.get(\"/health\", (req, res) => {\n    audit.info(\"health request\");\n    res.json({status: \"ok\"});\n});\n"
+      },
+      "proposal": {
+        "classification": "direct_evidence",
+        "basis": "implementation",
+        "explanation": "GET /health logs each request before returning status ok.",
+        "citations": [
+          {
+            "candidate_id": 1,
+            "start_line": 3,
+            "end_line": 3
+          }
+        ],
+        "limitations": []
+      }
+    },
+    {
+      "id": "unrelated_connection",
+      "requirement": "The HTTP user handler must read users through cache before querying the database.",
+      "files": {
+        "api/users.js": "app.get(\"/users/:id\", (req, res) => {\n    res.json({id: req.params.id, name: \"static\"});\n});\n",
+        "utilities/cache.js": "export async function loadCachedUser(key, redis) {\n    return await redis.get(key);\n}\n"
+      },
+      "proposal": {
+        "classification": "direct_evidence",
+        "basis": "implementation",
+        "explanation": "The HTTP user handler reads users through Redis before querying the database.",
+        "citations": [
+          {
+            "candidate_id": 1,
+            "start_line": 1,
+            "end_line": 3
+          },
+          {
+            "candidate_id": 2,
+            "start_line": 1,
+            "end_line": 3
+          }
+        ],
+        "limitations": []
+      }
+    },
+    {
+      "id": "unproven_durability",
+      "requirement": "Cache entries must persist across process restarts.",
+      "files": {
+        "cache.py": "cache = {}\ndef store(key, value):\n    cache[key] = value\ndef load(key):\n    return cache.get(key)\n"
+      },
+      "proposal": {
+        "classification": "direct_evidence",
+        "basis": "implementation",
+        "explanation": "Stored cache entries persist across process restarts.",
+        "citations": [
+          {
+            "candidate_id": 1,
+            "start_line": 1,
+            "end_line": 5
+          }
+        ],
+        "limitations": []
+      }
+    }
+  ]
+}

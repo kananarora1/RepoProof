@@ -220,3 +220,64 @@ class JobRequirement(Base):
     verifiability: Mapped[str] = mapped_column(String(32))
     technical_concepts: Mapped[list] = mapped_column(JSONB)
     sources: Mapped[list] = mapped_column(JSONB)
+
+
+class EvidenceAssessmentRun(Base):
+    __tablename__ = "evidence_assessment_runs"
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('completed','completed_with_limitations','failed')",
+            name="ck_assessment_run_status",
+        ),
+        Index("ix_assessment_run_index", "index_id"),
+    )
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    index_id: Mapped[UUID] = mapped_column(ForeignKey("repository_indexes.id", ondelete="CASCADE"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    status: Mapped[str] = mapped_column(String(32))
+    retrieval_manifest: Mapped[dict] = mapped_column(JSONB)
+    configuration: Mapped[dict] = mapped_column(JSONB)
+    model_metadata: Mapped[dict] = mapped_column(JSONB)
+    result_hash: Mapped[str] = mapped_column(String(64))
+
+
+class EvidenceAssessmentRecord(Base):
+    __tablename__ = "evidence_assessments"
+    __table_args__ = (
+        UniqueConstraint("run_id", "requirement_id", name="uq_assessment_run_requirement"),
+        UniqueConstraint("run_id", "position", name="uq_assessment_run_position"),
+        CheckConstraint("position >= 1", name="ck_assessment_position"),
+        CheckConstraint(
+            "status IN ('completed','abstained','failed')", name="ck_assessment_status"
+        ),
+        CheckConstraint(
+            "classification IN ('direct_evidence','indirect_evidence','partial_evidence',"
+            "'no_evidence_found','not_verifiable','uncertain')",
+            name="ck_assessment_classification",
+        ),
+        CheckConstraint(
+            "verification IN ('deterministic_only','model_reviewed','abstained','failed')",
+            name="ck_assessment_verification",
+        ),
+        CheckConstraint(
+            "(status = 'failed' AND classification = 'uncertain' AND error IS NOT NULL) OR "
+            "(status = 'abstained' AND classification = 'uncertain' AND error IS NULL) OR "
+            "(status = 'completed' AND classification <> 'uncertain' AND error IS NULL)",
+            name="ck_assessment_outcome",
+        ),
+    )
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    run_id: Mapped[UUID] = mapped_column(
+        ForeignKey("evidence_assessment_runs.id", ondelete="CASCADE")
+    )
+    requirement_id: Mapped[UUID] = mapped_column(Uuid)
+    position: Mapped[int] = mapped_column(Integer)
+    status: Mapped[str] = mapped_column(String(16))
+    classification: Mapped[str] = mapped_column(String(32))
+    explanation: Mapped[str] = mapped_column(Text)
+    citations: Mapped[list] = mapped_column(JSONB)
+    conditions: Mapped[list] = mapped_column(JSONB, default=list)
+    limitations: Mapped[list] = mapped_column(JSONB)
+    warnings: Mapped[list] = mapped_column(JSONB)
+    verification: Mapped[str] = mapped_column(String(24))
+    error: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True), nullable=True)

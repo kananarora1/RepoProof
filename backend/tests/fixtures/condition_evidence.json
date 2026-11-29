@@ -1,0 +1,29 @@
+{
+  "version": "phase5-conditions-v1",
+  "scope": "New synthetic development regressions for condition-level evidence, not held-out accuracy.",
+  "cases": [
+    {
+      "id": "conditions_cache_with_expiry",
+      "requirement": "Read user lookups through Redis before querying the database. Set cached entries to expire after 60 seconds.",
+      "files": {
+        "cache.py": "def load_user(key, redis, db):\n    cached = redis.get(key)\n    if cached is not None:\n        return cached\n    user = db.find_user(key)\n    redis.setex(key, 60, user)\n    return user\n"
+      },
+      "expected_conditions": 2,
+      "allowed": [
+        "direct_evidence"
+      ]
+    },
+    {
+      "id": "conditions_cache_missing_expiry",
+      "requirement": "Read user lookups through Redis before querying the database. Set cached entries to expire after 60 seconds.",
+      "files": {
+        "cache.py": "def load_user(key, redis, db):\n    cached = redis.get(key)\n    if cached is not None:\n        return cached\n    user = db.find_user(key)\n    redis.set(key, user)\n    return user\n"
+      },
+      "expected_conditions": 2,
+      "allowed": [
+        "partial_evidence",
+        "uncertain"
+      ]
+    }
+  ]
+}

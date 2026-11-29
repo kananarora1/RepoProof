@@ -11,6 +11,13 @@ class Settings(BaseSettings):
     database_url: SecretStr = SecretStr(
         "postgresql+psycopg://repoproof:repoproof@localhost:5432/repoproof"
     )
+    analysis_submissions_per_minute: int = Field(default=20, ge=1, le=1000)
+    analysis_max_pending_jobs: int = Field(default=100, ge=1, le=10000)
+    worker_lease_seconds: int = Field(default=60, ge=10, le=600)
+    worker_heartbeat_seconds: float = Field(default=10, ge=0.1, le=60)
+    worker_poll_seconds: float = Field(default=2, ge=0.1, le=60)
+    worker_max_attempts: int = Field(default=3, ge=1, le=5)
+    worker_retry_seconds: int = Field(default=5, ge=1, le=60)
     github_token: SecretStr = SecretStr("")
     github_timeout_seconds: float = Field(default=10, gt=0, le=30)
     github_retries: int = Field(default=2, ge=0, le=3)
@@ -58,6 +65,8 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def validate_configuration(self):
+        if self.worker_heartbeat_seconds * 3 > self.worker_lease_seconds:
+            raise ValueError("Worker lease must allow at least three heartbeat intervals")
         if self.chunk_overlap_lines >= self.chunk_max_lines:
             raise ValueError("CHUNK_OVERLAP_LINES must be smaller than CHUNK_MAX_LINES")
         url = urlsplit(self.ollama_base_url)

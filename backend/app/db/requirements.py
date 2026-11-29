@@ -8,9 +8,12 @@ from app.db.models import JobRequirement, RequirementExtraction
 from app.schemas.requirements import ExtractionManifest, Requirement
 
 
-def save_extraction(session: Session, result: ExtractionManifest) -> None:
+def save_extraction(
+    session: Session, result: ExtractionManifest, *, analysis_id: UUID | None = None
+) -> None:
     session.add(
         RequirementExtraction(
+            analysis_id=analysis_id,
             id=result.extraction_id,
             job_description=result.job_description,
             jd_hash=result.jd_hash,

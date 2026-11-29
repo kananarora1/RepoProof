@@ -26,7 +26,7 @@ services:
 
   backend:
     build: ./backend
-    environment:
+    environment: &pipeline_environment
       DATABASE_URL: postgresql+psycopg://repoproof:${POSTGRES_PASSWORD:-repoproof}@db:5432/repoproof
       GITHUB_TOKEN: ${GITHUB_TOKEN:-}
       OLLAMA_BASE_URL: http://host.docker.internal:11434
@@ -47,6 +47,18 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+
+  worker:
+    # Never starts with the normal local app. Explicit inference opt-in is also required.
+    profiles: ["worker"]
+    build: ./backend
+    command: ["python", "-m", "app.worker"]
+    environment: *pipeline_environment
+    volumes:
+      - embedding_models:/models:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
 
   frontend:
     build: ./frontend

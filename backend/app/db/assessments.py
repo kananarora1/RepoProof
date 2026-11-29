@@ -108,11 +108,14 @@ def verify_retrieval(session: Session, retrieval: MatchingResponse) -> str:
     return repository.canonical_url
 
 
-def save_assessment(session: Session, result: AssessmentManifest) -> None:
+def save_assessment(
+    session: Session, result: AssessmentManifest, *, analysis_id: UUID | None = None
+) -> None:
     repository_url = verify_retrieval(session, result.retrieval)
     verify_final_citations(result, repository_url)
     session.add(
         EvidenceAssessmentRun(
+            analysis_id=analysis_id,
             id=result.run_id,
             index_id=result.index_id,
             created_at=result.created_at,

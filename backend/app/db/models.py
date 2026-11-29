@@ -5,6 +5,7 @@ from pgvector.sqlalchemy import Vector
 from sqlalchemy import (
     JSON,
     BigInteger,
+    Boolean,
     CheckConstraint,
     Computed,
     DateTime,
@@ -56,6 +57,9 @@ class RepositorySnapshot(Base):
     ingestion_config: Mapped[dict] = mapped_column(JSON().with_variant(JSONB, "postgresql"))
     coverage_metadata: Mapped[dict] = mapped_column(JSON().with_variant(JSONB, "postgresql"))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    analysis_managed: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+    cache_key: Mapped[str | None] = mapped_column(String(64), nullable=True, unique=True)
+    cache_fingerprint: Mapped[str | None] = mapped_column(String(64), nullable=True)
 
 
 class RepositoryFile(Base):
@@ -117,6 +121,7 @@ class RepositoryIndex(Base):
     indexing_config: Mapped[dict] = mapped_column(JSONB)
     coverage_metadata: Mapped[dict] = mapped_column(JSONB)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    analysis_managed: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
 
 
 class IndexFile(Base):
@@ -188,6 +193,9 @@ class RequirementExtraction(Base):
     error_code: Mapped[str | None] = mapped_column(String(64))
     error_message: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    analysis_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("analyses.id", ondelete="CASCADE"), nullable=True, index=True
+    )
 
 
 class JobRequirement(Base):
@@ -239,6 +247,9 @@ class EvidenceAssessmentRun(Base):
     configuration: Mapped[dict] = mapped_column(JSONB)
     model_metadata: Mapped[dict] = mapped_column(JSONB)
     result_hash: Mapped[str] = mapped_column(String(64))
+    analysis_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("analyses.id", ondelete="CASCADE"), nullable=True, index=True
+    )
 
 
 class EvidenceAssessmentRecord(Base):
@@ -281,3 +292,83 @@ class EvidenceAssessmentRecord(Base):
     warnings: Mapped[list] = mapped_column(JSONB)
     verification: Mapped[str] = mapped_column(String(24))
     error: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True), nullable=True)
+
+
+class AnalysisJob(Base):
+    __tablename__ = "analyses"
+    __table_args__ = (
+        UniqueConstraint("idempotency_key_hash", name="uq_analysis_idempotency_key"),
+        CheckConstraint(
+            "status IN ('queued','fetching_repository','indexing_content',"
+            "'extracting_requirements','retrieving_evidence','verifying_claims',"
+            "'completed','completed_with_limitations','failed')",
+            name="ck_analysis_status",
+        ),
+        CheckConstraint(
+            "(status IN ('completed','completed_with_limitations','failed')) "
+            "= (completed_at IS NOT NULL)",
+            name="ck_analysis_terminal_timestamp",
+        ),
+        Index("ix_analyses_created_at", "created_at"),
+        Index("ix_analyses_status_created_at", "status", "created_at"),
+        CheckConstraint("attempts >= 0", name="ck_analysis_attempts"),
+        CheckConstraint(
+            "(lease_token IS NULL) = (lease_expires_at IS NULL)", name="ck_analysis_lease_pair"
+        ),
+        CheckConstraint(
+            "status NOT IN ('queued','completed','completed_with_limitations','failed') "
+            "OR lease_token IS NULL",
+            name="ck_analysis_inactive_lease",
+        ),
+        Index("ix_analyses_next_attempt", "status", "next_attempt_at"),
+        Index("ix_analyses_lease_expires", "lease_expires_at"),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
+    repository_url: Mapped[str] = mapped_column(Text)
+    job_description: Mapped[str] = mapped_column(Text)
+    jd_hash: Mapped[str] = mapped_column(String(64))
+    request_hash: Mapped[str] = mapped_column(String(64))
+    idempotency_key_hash: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    status: Mapped[str] = mapped_column(String(32), default="queued")
+    execution_configuration: Mapped[dict] = mapped_column(JSONB)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    error: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True), nullable=True)
+    attempts: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    next_attempt_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+    lease_token: Mapped[UUID | None] = mapped_column(Uuid, nullable=True)
+    lease_expires_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    checkpoint: Mapped[dict] = mapped_column(JSONB, default=dict, server_default="{}")
+    retry_of_id: Mapped[UUID | None] = mapped_column(Uuid, nullable=True, index=True)
+
+
+class AnalysisSourceRef(Base):
+    __tablename__ = "analysis_source_refs"
+
+    analysis_id: Mapped[UUID] = mapped_column(
+        ForeignKey("analyses.id", ondelete="CASCADE"), primary_key=True
+    )
+    snapshot_id: Mapped[UUID] = mapped_column(
+        ForeignKey("repository_snapshots.id", ondelete="RESTRICT"), index=True
+    )
+    index_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("repository_indexes.id", ondelete="RESTRICT"), nullable=True, index=True
+    )
+
+
+class AnalysisReportRecord(Base):
+    __tablename__ = "analysis_reports"
+
+    analysis_id: Mapped[UUID] = mapped_column(
+        ForeignKey("analyses.id", ondelete="CASCADE"), primary_key=True
+    )
+    schema_version: Mapped[str] = mapped_column(String(32))
+    payload: Mapped[dict] = mapped_column(JSONB)
+    content_hash: Mapped[str] = mapped_column(String(64))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

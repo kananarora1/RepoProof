@@ -48,9 +48,17 @@ def ingestion_policy(settings: Settings) -> dict:
 
 
 def ingest_repository(
-    ref: RepositoryRef, github: GitHubClient, settings: Settings
+    ref: RepositoryRef,
+    github: GitHubClient,
+    settings: Settings,
+    *,
+    resolved: ResolvedRepository | None = None,
 ) -> IngestionResult:
-    repository = github.resolve_repository(ref)
+    repository = resolved or github.resolve_repository(ref)
+    if repository.ref != ref:
+        raise IngestionError(
+            "repository_identity_changed", "Resolved repository identity changed.", 409
+        )
     coverage = Coverage()
     files: list[FileManifest] = []
     contents: dict[str, str] = {}

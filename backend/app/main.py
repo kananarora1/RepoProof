@@ -6,6 +6,7 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
+from app.api.analyses import router as analyses_router
 from app.api.assessments import router as assessments_router
 from app.api.indexes import router as indexing_router
 from app.api.matching import router as matching_router
@@ -49,6 +50,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(requirements_router)
     app.include_router(matching_router)
     app.include_router(assessments_router)
+    app.include_router(analyses_router)
     app.add_middleware(RequestSizeLimit)
 
     @app.middleware("http")

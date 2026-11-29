@@ -13,16 +13,17 @@ dist/
 *.egg-info/
 .DS_Store
 .models/
-# Public JD text is available locally; track provenance and preparation code instead.
-benchmarks/jd_data/samples/*.jsonl
-benchmarks/jd_data/skillspan_reference/
-benchmarks/sft_qwen3/annotation_tasks_*.jsonl
-benchmarks/jd_data/green_source/
-benchmarks/jd_data/green_conversion/output/
-# Keep compact benchmark reports in Git; downloaded raw run trees stay local.
-benchmarks/kaggle_qwen3/results/**
-!benchmarks/kaggle_qwen3/results/**/
-!benchmarks/kaggle_qwen3/results/**/README.md
-!benchmarks/kaggle_qwen3/results/**/observed_summary.json
-!benchmarks/kaggle_qwen3/results/**/comparison.json
-!benchmarks/kaggle_qwen3/results/**/remaining_priority_examples.json
+
+# Keep benchmark code, datasets, notebooks and results on this machine.
+/benchmarks/
+
+# Downloaded model weights and checkpoints stay local.
+models/
+*.gguf
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+pytorch_model*.bin
+adapter_model*.bin

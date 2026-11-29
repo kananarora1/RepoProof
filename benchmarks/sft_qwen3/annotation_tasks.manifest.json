@@ -1,8 +1,0 @@
-{
-  "sample_size": 50,
-  "source_sample_sha256": "7084ba019243e6835481cf0dbbd75ee4d6141b6d03f15e7f5a0107271041aa18",
-  "annotation_tasks_sha256": "d5936093ba6d511008c84882f3b315f9b4e65a51c08d301d9261a20862c39a64",
-  "selection": "First 50 sampled descriptions <=1400 characters, within API size limits and with a company ID; short-description setup pilot, not representative accuracy data.",
-  "reviewed_count": 0,
-  "target_policy": "Null until human labels are written and checked; never substitute model outputs as unchecked gold."
-}

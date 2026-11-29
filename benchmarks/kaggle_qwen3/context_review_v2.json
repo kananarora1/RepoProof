@@ -1,5 +1,0 @@
-{
-  "version": "jd-requirements-v2-context-review-v2",
-  "review_prefix": "A requirement must state work the applicant will perform or a qualification sought of the applicant.\nEmployer promises, benefits, recruitment slogans, confidentiality/EEO notices and posting\nidentifiers are context, even when addressed to \"you\" or phrased as commands.\nDo not infer applicant obligations from employer messaging. Mixed lines containing actual\nduties or qualifications remain requirements. Use preceding headings for their meaning.\n",
-  "scope": "Keep the accepted v2 initial prompt and review schema; prepend one eligibility rule to its review prompt. Use the isolated empty-result recovery policy. No production adoption without the frozen evaluation gate."
-}

@@ -52,12 +52,13 @@ and unsupported concepts. Unassigned source text remains visible in coverage war
 The schema is passed through Ollama's `format`
 parameter instead of being duplicated in the language context. A separate `schema_hash`
 records the input-bound schema, while `prompt_hash` records the instruction text.
-`requirements-v2` identifies this internal model contract. The current accuracy candidate
-uses `jd-requirements-v4`; the previously accepted local model run used `jd-requirements-v2`.
+`requirements-v2` identifies this internal model contract. The archived accuracy candidate
+uses `jd-requirements-v4`; the current source and redeployed backend use `jd-requirements-v2`,
+matching the previously deployed extraction baseline.
 Prompt hashes distinguish revisions within the accuracy experiment. Changing a prompt version
 does not itself establish model accuracy; see the recorded acceptance evidence.
 
-The current candidate restores a lone grounded fragment to its complete first cited line when
+The extraction validation layer restores a lone grounded fragment to its complete first cited line when
 that citation covers the whole line. This retains leading requirements, negations, limits,
 and alternatives without another model call. Multiple distinct fragments from a line remain
 separate, so genuine AND splits are preserved. Invented wording and invalid citations are
@@ -71,7 +72,9 @@ become required automatically. Employment duration, degrees, communication, and 
 remain distinct from repository-verifiable work. The v4 initial prompt is 241 words and the
 review prompt is 190 words; neither includes role-specific examples. Both exact texts and hashes
 are frozen in `benchmarks/kaggle_qwen3/simple_prompt_v4.json` for the benchmark and future SFT baseline.
-The running backend has not been rebuilt to adopt this candidate.
+The Phase 6 local redeploy restored v2 as the default. Experimental v4 and its original
+tests are preserved locally in benchmarks/local_deployment/phase3_v4_candidate. This deployment
+does not promote the candidate or change the configured model.
 
 The reproducible [GPU accuracy experiment](../benchmarks/kaggle_qwen3/README.md) compares frozen
 original sources against the candidate without changing the original sixteen model assertions.

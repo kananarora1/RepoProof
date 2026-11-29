@@ -3,7 +3,8 @@
 RepoProof will connect job requirements to verifiable repository evidence. This
 increment implements **Phase 0 (foundation)**, **Phase 1 (GitHub ingestion)**, and
 **Phase 2 (chunking and hybrid search)**, **Phase 3 (JD requirement extraction)**,
-and **Phase 4 (requirement candidate retrieval)**
+**Phase 4 (requirement candidate retrieval)**, **Phase 5 (condition-level evidence assessment)**,
+and the **Phase 6 backend (durable jobs, reports, retries, deletion and source caching)**
 from [the development plan](Development_Plan.md).
 
 The backend reads a **public GitHub repository at an exact commit**, stores eligible
@@ -14,8 +15,8 @@ and commit-specific GitHub links. It never executes repository code and has no
 programming-language allowlist. A separate local Ollama service extracts structured
 JD requirements with exact source quotes and explicit repository verifiability.
 Supplied, reviewed requirements can now retrieve bounded repository candidates without
-calling the extractor. Evidence assessment, background analysis jobs, and the report
-UI belong to later phases. JD extraction remains provisional on broader inputs; its
+calling the extractor. A separate opt-in worker coordinates the pipeline and persists reports.
+The report UI belongs to Phase 7. JD extraction remains provisional on broader inputs; its
 initial contract acceptance does not establish general extraction accuracy.
 
 ## Run locally
@@ -77,10 +78,12 @@ the nearest available candidates. Ingestion coverage and indexing omissions acco
 every search response. MiniLM is English-focused; readable source from any programming
 language remains eligible, while retrieval quality varies.
 
-For Phase 3, start your local Ollama server with `OLLAMA_NO_CLOUD=1` and make sure
+For model work, use Ollama on the Kaggle GPU host with `OLLAMA_NO_CLOUD=1` and make sure
 `OLLAMA_MODEL` (default `qwen2.5-coder:7b`) is already installed. The API never
 downloads an LLM or falls back to a cloud model. Docker Desktop reaches the host
-server through `host.docker.internal`; Ollama can remain bound to loopback.
+server through `host.docker.internal` in the original local setup. Real inference is not
+started on the Mac; GPU worker setup and the shared database requirement are described in
+[the Phase 6 guide](docs/phase-6.md).
 
 In Swagger, the JD endpoint defaults to **text/plain**. Paste the JD directly,
 including line breaks, quotes, backslashes, and Unicode; no JSON escaping is needed.
@@ -127,7 +130,15 @@ budget. No matching result is persisted in this phase.
 `docker compose down` stops the stack while retaining its database volume.
 Stored text has no automatic expiration in this local development increment.
 `docker compose down --volumes` **deletes all local RepoProof database data and downloaded models**.
-Per-analysis deletion and retention controls belong to Phase 6.
+Use `DELETE /api/v1/analyses/{id}` to remove an analysis and its owned JD, results and report.
+Shared cached sources survive while referenced, then analysis-managed sources are removed
+after their last owner. Standalone ingestion/index/assessment data has an independent lifetime.
+
+Phase 6 APIs are `POST /api/v1/analyses`, `GET /api/v1/analyses/{id}`,
+`GET /api/v1/analyses/{id}/report`, `POST /api/v1/analyses/{id}/retry`, and
+`DELETE /api/v1/analyses/{id}`. Reports preserve evidence classes, exact citations,
+coverage, unverifiable requirements and limitations; they do not produce a hiring score.
+Normal Compose startup excludes the worker. See [contracts and GPU validation](docs/phase-6.md).
 
 ## Development and checks
 

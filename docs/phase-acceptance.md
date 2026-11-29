@@ -1,4 +1,4 @@
-# Phase 0–4 acceptance
+# Phase acceptance
 
 This file records verification, not planned functionality. A configured workflow
 alone does not prove CI has run successfully.
@@ -255,3 +255,31 @@ The later Phase 4 record appears below.
   details are in [the Phase 4 guide](phase-4.md).
 
 No Phase 5 or later acceptance is claimed by this increment.
+
+
+## Phase 6 — backend development acceptance satisfied
+
+The development plan requires nonblocking submission of multiple analyses and correct terminal
+states or explicit recoverable errors. Submission/status, dedicated PostgreSQL queue/worker,
+persisted reports, bounded automatic retries and explicit manual retry, idempotency, snapshot
+cache reuse, deletion, admission limits and validation are implemented and tested.
+
+- Final local and Kaggle regressions: **567 passed, 47 skipped**. Real disposable PostgreSQL
+  and migrations were used; model/GitHub responses in these regressions were simulated.
+- The separate **real 7B Kaggle GPU worker case passed**, processing two queued synthetic JDs
+  with real embeddings. Source/report integrity, responsiveness, reuse and deletion passed.
+- A public GitHub example submitted through the live notebook controls returned 202,
+  reached completed and returned a report with 200. No qualifying evidence was reported
+  for the tiny repository's project-purpose requirement; no positive claim was invented.
+- Local backend/frontend/database are healthy at 0008_reports_lifecycle after a verified
+  backup. The Mac worker remains disabled. All real model inference ran on Kaggle.
+- Temporary Kaggle API/database/worker demo passed every gate and started successfully.
+  The Mac and Kaggle databases are separate. Kaggle session termination ends the demo.
+- Both observed heartbeat failures were test-fixture races, corrected with thread-specific
+  connection ownership and generation-entry synchronization. Strict safety assertions and
+  model prompts/classification labels were retained. Ruff lint/format passed.
+
+This accepts backend orchestration for development, not general extraction/evidence accuracy,
+production capacity or persistent deployment. The 47 skipped tests are not passing evidence.
+Earlier Phase 5 semantic-quality limitations remain open. Phase 7 work has not started.
+See [the Phase 6 guide](phase-6.md) for contracts, lifecycle rules and final run identifiers.
